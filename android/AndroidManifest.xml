@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 聽見河唱 Android 外殼：WebView 載入正式站。存在的理由只有一個——由本 App 自己讀相簿原檔，
+     Android 才會交出完整 EXIF（含 GPS）；Chrome／WebAPK 讀檔一律被系統清零位置。 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.rivereye.app">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- 讀相片原檔位置：Android 13 起只要媒體位置權限（選檔授權由檔案挑選器給），10–12 還需 READ_EXTERNAL_STORAGE。 -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+    <!-- 網頁的錄環境音、按住講話（系統語音辨識）與對準舊相片拍（相機畫面）：WebView 的 getUserMedia 要 App 先有這兩個權限。
+         宣告了 CAMERA 之後，叫相機 App 拍照（ACTION_IMAGE_CAPTURE）也要它，所以拍照前一起要。 -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- WebView 的錄音要 RECORD_AUDIO 加上這個（安裝時自動給、不會詢問）：少了它 getUserMedia 一律「Could not start audio source」（實機） -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+
+    <!-- Android 11 起要宣告才看得到系統的語音辨識服務 -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:enableOnBackInvokedCallback="true"
+        android:theme="@style/River">
+
+        <activity
+            android:name="org.rivereye.app.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- 網站偵測到已安裝本 App 時，以 intent 網址把同一頁交給 App 開啟。 -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="example.org" />
+            </intent-filter>
+            <!-- 從錄音 App 分享錄音進來：App 先複製到快取，頁面再以一次性的網址取走（MainActivity.receive）。 -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="audio/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- 與網站互相聲明關係：網站的 navigator.getInstalledRelatedApps() 才看得到本 App。 -->
+        <meta-data android:name="asset_statements" android:resource="@string/asset_statements" />
+
+        <!-- 拍照時相機 App 寫入的暫存檔；只授權給那一次拍照。 -->
+        <provider
+            android:name="org.rivereye.app.CaptureProvider"
+            android:authorities="org.rivereye.app.capture"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>

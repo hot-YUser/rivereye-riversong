@@ -1,0 +1,52 @@
+{
+  "sets": [
+    {
+      "id": "old",
+      "title": "城市河岸的老朋友",
+      "line": "天天都在，卻很少好好聽牠們",
+      "done": "老朋友都打過招呼了",
+      "species": ["Pycnonotus sinensis", "Passer montanus", "Spilopelia chinensis", "Streptopelia tranquebarica", "Zosterops simplex", "Acridotheres javanicus"],
+      "zh": ["白頭翁", "麻雀", "珠頸斑鳩", "紅鳩", "斯氏繡眼", "白尾八哥"]
+    },
+    {
+      "id": "rails",
+      "title": "草叢裡的叫聲",
+      "line": "常聽到、很少看到",
+      "done": "草叢裡的叫聲都認得了",
+      "species": ["Amaurornis phoenicurus", "Gallinula chloropus", "Zapornia fusca"],
+      "zh": ["白腹秧雞", "紅冠水雞", "緋秧雞"]
+    },
+    {
+      "id": "frogs",
+      "title": "夜裡的合唱",
+      "line": "天黑以後，水邊的歌手",
+      "done": "夜裡的合唱團到齊了",
+      "species": ["Duttaphrynus melanostictus", "Fejervarya limnocharis", "Microhyla fissipes", "Hylarana guentheri"],
+      "zh": ["黑眶蟾蜍", "澤蛙", "小雨蛙", "貢德氏赤蛙"]
+    },
+    {
+      "id": "egrets",
+      "title": "水邊的白衣",
+      "line": "站在淺水裡等魚的那幾位",
+      "done": "白衣的鷺都見過了",
+      "species": ["Egretta garzetta", "Ardea alba", "Ardea intermedia", "Ardea coromanda"],
+      "zh": ["小白鷺", "大白鷺", "中白鷺", "黃頭鷺"]
+    },
+    {
+      "id": "swallows",
+      "title": "天上的剪刀",
+      "line": "貼著水面剪過去的影子",
+      "done": "天上的剪刀都收齊了",
+      "species": ["Hirundo rustica", "Hirundo javanica", "Apus nipalensis", "Cecropis daurica"],
+      "zh": ["家燕", "洋燕", "小雨燕", "赤腰燕"]
+    },
+    {
+      "id": "grass",
+      "title": "草叢小不點",
+      "line": "小小一隻，聲音不小",
+      "done": "草叢小不點都找到了",
+      "species": ["Prinia inornata", "Prinia flaviventris", "Lonchura punctulata", "Lonchura striata"],
+      "zh": ["褐頭鷦鶯", "灰頭鷦鶯", "斑文鳥", "白腰文鳥"]
+    }
+  ]
+}

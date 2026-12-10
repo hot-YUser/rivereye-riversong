@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef2f5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1820">
+<meta name="rivereye-shell" content="__SHELL_VERSION__">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="聽見河唱">
+<title>最新公告｜聽見河唱</title>
+<meta name="description" content="最新公告全文。">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="144x144" href="/icon-144.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+<script>(function (d) { d.className += ' js'; var t, c; try { t = localStorage.getItem('rivereye-theme'); c = localStorage.getItem('rivereye-accent-css'); } catch (e) {} d.setAttribute('data-theme', t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'); if (c) { var s = document.createElement('style'); s.id = 'accentCSS'; s.textContent = c; document.head.appendChild(s); } })(document.documentElement);</script>
+<script src="/auth.js" defer></script>
+<script src="/pwa.js" defer></script>
+<script src="/outbox.js" defer></script>
+<script src="/app.js" defer></script>
+<script src="/rich.js" defer></script>
+<script src="/notices.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳至主要內容</a>
+<header class="appbar">
+  <a class="appbar-brand" href="/" aria-label="聽見河唱首頁">
+    <img src="/logo.svg" alt="" width="32" height="32">
+    <span>聽見河唱</span>
+  </a>
+  <div class="app-status" role="status" aria-live="polite">
+    <span class="chip chip--offline" id="appOffline" hidden><span class="i i-offline"></span>離線</span>
+    <a class="chip chip--pending" id="appPending" href="/report" hidden></a>
+    <button class="chip chip--update app-ver" id="appVer" type="button" hidden></button>
+  </div>
+  <div class="appbar-auth" id="authSlot"></div>
+</header>
+<main id="main" tabindex="-1">
+  <h1 class="screen-title screen-head">最新公告</h1>
+  <ol class="notice-list" id="noticeFull"></ol>
+</main>
+<nav class="tabbar" id="siteNav" aria-label="主要導覽">
+  <a class="tab" href="/collect"><span class="tab-ic"><span class="i i-collect"></span></span>圖鑑</a>
+  <a class="tab" href="/map"><span class="tab-ic"><span class="i i-map"></span></span>地圖</a>
+  <a class="tab tab--primary" href="/"><span class="tab-ic"><span class="i i-home"></span></span>首頁</a>
+  <a class="tab" href="/story"><span class="tab-ic"><span class="i i-book"></span></span>故事</a>
+  <a class="tab" href="/chat"><span class="tab-ic"><span class="i i-spark"></span></span>問問河</a>
+</nav>
+</body>
+</html>

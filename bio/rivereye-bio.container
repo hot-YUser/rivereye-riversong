@@ -1,0 +1,36 @@
+# Quadlet user unit (~/.config/containers/systemd/): systemd owns the species recognition container.
+# Crash -> restarted after 3 s; /healthz failing 3 times -> killed and restarted; boot -> started.
+# Memory is capped without swap: a model that does not fit is killed (the service answers 503, RiverEye skips that step)
+# instead of pushing other services on the host into swap.
+[Unit]
+Description=rivereye-bio (BirdNET, Perch, BioCLIP)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=localhost/rivereye-bio:latest
+ContainerName=rivereye-bio
+Network=agents
+EnvironmentFile=%h/rivereye-bio/bio.env
+# lowercase z (shared label): the rivereye container mounts this folder read-only too and serves BirdNET + onnxruntime-web to browsers
+Volume=%h/rivereye-bio/models:/models:ro,z
+ReadOnly=true
+Tmpfs=/tmp:rw,size=32m
+DropCapability=all
+NoNewPrivileges=true
+Memory=760m
+PodmanArgs=--memory-swap=760m
+PidsLimit=64
+HealthCmd=python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8490/healthz', timeout=5)"
+HealthInterval=60s
+HealthTimeout=10s
+HealthRetries=3
+HealthStartPeriod=20s
+HealthOnFailure=kill
+
+[Service]
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

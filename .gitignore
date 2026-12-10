@@ -1,0 +1,20 @@
+# 執行期資料與環境機敏設定
+data/
+.env
+*.env
+gateway/projects.json
+gateway/data/
+gateway/node_modules/
+
+# 編譯與建置產物
+rivereye
+rivereye.exe
+rivereye.exe~
+rivereye-linux-*
+android/build/
+__pycache__/
+*.py[cod]
+
+# 外部下載之原始圖資與機器學習模型
+gis_raw/
+bio/models/

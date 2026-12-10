@@ -1,0 +1,111 @@
+/* dex-skin.css：圖鑑的三種正式外觀（stamp／card／paper，使用者可隨時切換）與墨色。版面在 dex.css。
+ *   stamp（預設）集章冊＋翻卡：米色紙、朱紅印、稀有度墨色（綠黃橘紅）；card 發光卡牌：深色、霓虹邊光；paper 紙本：筆記本橫線、紙膠帶。
+ * 稀有度的色碼固定（底／框）：常見 #e3f3e7／#3f9a5b、少見 #fbf1c9／#b8921c、稀有 #fde3cc／#d8742a、珍稀 #fbdcd8／#c8453a。 */
+
+/* ---------- 共用：墨色與印章質感（預設就是集章冊） ---------- */
+:is(.dx, .dx-rv, .dx-sheet, .dx-shelf-dlg, .dx-cheer, .dx-tour, .collect-gain) {
+  --dx-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath fill-rule='evenodd' d='M0 0h56v56H0zM17.3 9.1a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM3.1 45.3a0.5 0.5 0 1 0 1.0 0a0.5 0.5 0 1 0 -1.0 0zM19.7 4.1a1.0 1.0 0 1 0 2.0 0a1.0 1.0 0 1 0 -2.0 0zM11.8 5.6a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0zM4.0 5.9a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0zM3.6 31.5a0.6 0.6 0 1 0 1.2 0a0.6 0.6 0 1 0 -1.2 0zM34.6 32.5a0.5 0.5 0 1 0 1.0 0a0.5 0.5 0 1 0 -1.0 0zM31.6 22.4a0.6 0.6 0 1 0 1.2 0a0.6 0.6 0 1 0 -1.2 0zM2.8 47.4a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0zM22.6 30.2a1.0 1.0 0 1 0 2.0 0a1.0 1.0 0 1 0 -2.0 0zM17.1 45.1a0.6 0.6 0 1 0 1.2 0a0.6 0.6 0 1 0 -1.2 0zM6.0 31.8a0.6 0.6 0 1 0 1.2 0a0.6 0.6 0 1 0 -1.2 0zM20.6 30.6a0.5 0.5 0 1 0 1.0 0a0.5 0.5 0 1 0 -1.0 0zM30.7 34.4a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0zM37.0 24.1a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0zM25.4 50.9a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0zM16.0 43.9a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM42.4 5.4a0.7 0.7 0 1 0 1.4 0a0.7 0.7 0 1 0 -1.4 0zM28.2 48.3a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM24.7 33.9a0.5 0.5 0 1 0 1.0 0a0.5 0.5 0 1 0 -1.0 0zM5.9 23.6a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0zM18.7 51.4a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0zM1.6 37.1a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0zM29.6 43.6a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0zM16.9 38.5a1.0 1.0 0 1 0 2.0 0a1.0 1.0 0 1 0 -2.0 0zM27.3 44.0a0.5 0.5 0 1 0 1.0 0a0.5 0.5 0 1 0 -1.0 0zM45.6 52.0a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0zM37.4 4.5a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM37.7 35.9a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0zM44.6 16.4a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0zM48.1 19.7a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0zM19.4 34.0a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0zM3.6 42.5a0.6 0.6 0 1 0 1.2 0a0.6 0.6 0 1 0 -1.2 0zM39.4 22.5a1.5 1.5 0 1 0 3.0 0a1.5 1.5 0 1 0 -3.0 0z'/%3E%3C/svg%3E") 0 0 / 56px 56px repeat;
+  --r0: #2f6b78; --r1: #3f9a5b; --r2: #b8921c; --r3: #d8742a; --r4: #c8453a; --rs: #3c5aa6; --rp: #c8402f; --rg: #8a8f98;
+  --r1-bg: #e3f3e7; --r2-bg: #fbf1c9; --r3-bg: #fde3cc; --r4-bg: #fbdcd8;
+  --md-bg: #fff6e8; --md-ink: #c8402f;
+  --dx-bg: #f6f1e6; --dx-tex: radial-gradient(rgba(120, 96, 60, .08) 1px, transparent 1.3px) 0 0 / 14px 14px;
+  --dx-edge: inset 0 0 0 1px #e6dac2, 0 1px 2px rgba(60, 45, 20, .06);
+  --dx-ink: #2b2620; --dx-ink2: #6f6656; --dx-line: #d6c8ab;
+  --dx-card: #fbf8f1; --dx-card-solid: #fbf8f1; --dx-card-line: #e6dcc7; --dx-card-shadow: 0 1px 0 rgba(60, 45, 20, .05);
+  --dx-pic-bg: #efe6d3; --dx-sil: #2b2620; --dx-slot: #8a7f6c; --dx-chip: #ece2cc;
+  --dx-red: #c8402f; --dx-st-bg: #fbeee8;
+  --dx-cell: #f1eadb; --dx-cell-line: #e0d3b8; --dx-cell-on: #c8402f;
+  --dx-bank: #e7dcc3; --dx-water: #b9d8e6; --dx-flow: #ffffff;
+  --dx-pack: linear-gradient(160deg, #d9bc8c, #b48f57); --dx-pack-ink: #fff8ea; --dx-pack-bg: #efe2c4; --dx-pack-edge: inset 0 0 0 1px #e2d0a8;
+  --rv-scrim: rgba(24, 19, 12, .88); --rv-card-shadow: 0 18px 50px rgba(0, 0, 0, .45);
+  --rv-back: repeating-linear-gradient(45deg, rgba(255, 255, 255, .07) 0 6px, transparent 6px 14px), linear-gradient(160deg, #c99f61, #8f6a37);
+  --rv-back-ink: rgba(255, 250, 238, .9); --rv-front: #fbf8f1; --rv-front-ink: #2b2620; --rv-front-ink2: #6f6656;
+  --rv-glow-1: rgba(110, 200, 140, .55); --rv-glow-2: rgba(240, 200, 80, .6); --rv-glow-3: rgba(255, 150, 70, .65); --rv-glow-4: rgba(255, 90, 80, .7);
+}
+.ink-r0 { --ink-c: var(--r0); } .ink-r1 { --ink-c: var(--r1); } .ink-r2 { --ink-c: var(--r2); } .ink-r3 { --ink-c: var(--r3); } .ink-r4 { --ink-c: var(--r4); }
+.ink-sound { --ink-c: var(--rs); } .ink-place { --ink-c: var(--rp); } .ink-pencil { --ink-c: var(--rg); } .ink-none { --ink-c: var(--dx-line); } .ink-gift { --ink-c: var(--dx-red); }
+
+/* ---------- A 集章冊（stamp）深色 ---------- */
+:root[data-theme="dark"] :is(.dx, .dx-rv, .dx-sheet, .dx-shelf-dlg, .dx-cheer, .dx-tour, .collect-gain):not([data-skin="card"]):not([data-skin="paper"]) {
+  --r0: #74b9c6; --r1: #6cc489; --r2: #e2bf52; --r3: #f29d5c; --r4: #f27b6d; --rs: #8fa6ec; --rp: #ef6c57; --rg: #9aa0aa;
+  --r1-bg: #1f3527; --r2-bg: #3a3218; --r3-bg: #3d2818; --r4-bg: #3e201d;
+  --md-bg: #2b241b; --md-ink: #ef6c57;
+  --dx-bg: #1d1a15; --dx-tex: radial-gradient(rgba(255, 240, 210, .05) 1px, transparent 1.3px) 0 0 / 14px 14px;
+  --dx-edge: inset 0 0 0 1px #3a3328;
+  --dx-ink: #f1e9da; --dx-ink2: #b8ad98; --dx-line: #4b4335;
+  --dx-card: #26221c; --dx-card-solid: #26221c; --dx-card-line: #3a3329; --dx-card-shadow: none;
+  --dx-pic-bg: #2e2921; --dx-sil: #f1e9da; --dx-slot: #a69a85; --dx-chip: #342e25;
+  --dx-red: #ef6c57; --dx-st-bg: #2d201c;
+  --dx-cell: #2a261f; --dx-cell-line: #3e372b; --dx-cell-on: #d9594a;
+  --dx-bank: #3a342a; --dx-water: #2e5466; --dx-flow: #79a7bb;
+  --dx-pack-bg: #2f281e; --dx-pack-edge: inset 0 0 0 1px #4a3f2c;
+  --rv-front: #26221c; --rv-front-ink: #f1e9da; --rv-front-ink2: #b8ad98;
+}
+
+/* ---------- B 發光卡牌（card）：不分深淺色 ---------- */
+[data-skin="card"]:is(.dx, .dx-rv, .dx-sheet, .dx-shelf-dlg, .dx-cheer, .dx-tour) {
+  --r0: #6bd3ff; --r1: #5ee08b; --r2: #ffd75e; --r3: #ffa45e; --r4: #ff6b6b; --rs: #a0adff; --rp: #ff7aa2; --rg: #9aa3c8;
+  --r1-bg: #15352a; --r2-bg: #3a3317; --r3-bg: #3d2617; --r4-bg: #3f1a22;
+  --md-bg: #1d2350; --md-ink: #ffd75e;
+  --dx-bg: #10142b; --dx-tex: radial-gradient(120% 55% at 50% -8%, rgba(124, 140, 255, .28), transparent 60%), radial-gradient(rgba(255, 255, 255, .05) 1px, transparent 1.3px) 0 0 / 18px 18px;
+  --dx-edge: inset 0 0 0 1px #2a3168, 0 10px 30px rgba(8, 10, 30, .25);
+  --dx-ink: #eef1ff; --dx-ink2: #a9b0da; --dx-line: #2e3567;
+  --dx-card: linear-gradient(160deg, #1d2350, #141938); --dx-card-solid: #171c40; --dx-card-line: #363f80; --dx-card-shadow: 0 0 18px rgba(124, 140, 255, .14);
+  --dx-pic-bg: radial-gradient(circle at 50% 42%, #3a4398 0%, #1a1f48 70%); --dx-sil: #05070f; --dx-slot: #8d96d6; --dx-chip: #252c5e;
+  --dx-red: #ff7aa2; --dx-st-bg: #2a1d3d;
+  --dx-cell: #1a1f46; --dx-cell-line: #2f3772; --dx-cell-on: #7c8cff;
+  --dx-bank: #1e2552; --dx-water: #3a4bb4; --dx-flow: #a8b6ff;
+  --dx-pack: linear-gradient(150deg, #7c8cff, #ff7aa2 58%, #ffd75e); --dx-pack-ink: #fff; --dx-pack-bg: linear-gradient(160deg, #1d2350, #141938); --dx-pack-edge: inset 0 0 0 1px #3d47a0, 0 0 22px rgba(255, 122, 162, .18);
+  --rv-scrim: rgba(4, 6, 18, .94); --rv-card-shadow: 0 0 0 1.5px rgba(160, 175, 255, .55), 0 0 40px rgba(124, 140, 255, .35);
+  --rv-back: radial-gradient(circle at 50% 38%, rgba(255, 255, 255, .18), transparent 55%), repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .05) 0 10deg, transparent 10deg 20deg), linear-gradient(150deg, #4453c8, #1a1f45 70%);
+  --rv-back-ink: rgba(255, 255, 255, .92); --rv-front: linear-gradient(170deg, #1d2352, #121634); --rv-front-ink: #eef1ff; --rv-front-ink2: #a9b0da;
+  --rv-glow-1: rgba(94, 224, 139, .5); --rv-glow-2: rgba(255, 215, 94, .55); --rv-glow-3: rgba(255, 164, 94, .65); --rv-glow-4: rgba(255, 107, 107, .75);
+}
+.dx[data-skin="card"] .dx-stamp:not(.ink-pencil):not(.ink-none) svg { filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 55%, transparent)); }
+.dx[data-skin="card"] .dx-myst-pic .dx-q { color: #fff; text-shadow: 0 0 10px rgba(160, 175, 255, .9); }
+.dx[data-skin="card"] .dx-title small, .dx[data-skin="card"] .dx-home-btn { color: #ffd75e; }
+.dx[data-skin="card"] .dx-rv-tab.is-on { background: linear-gradient(135deg, #7c8cff, #ff7aa2); color: #fff; box-shadow: 0 0 14px rgba(124, 140, 255, .45); }
+.dx-shelf-dlg[data-skin="card"] .dx-book.is-open { border-left-color: #ffd75e; box-shadow: inset 0 0 0 1.5px rgba(255, 215, 94, .55), 0 0 20px rgba(124, 140, 255, .24); }
+.dx-shelf-dlg[data-skin="card"] .dx-bk-stamp.is-open { color: #ffd75e; }
+.dx[data-skin="card"] .dx-go .pick-add { border-color: #a8b6ff; color: #a8b6ff; }
+.dx-rv[data-skin="card"] .dx-rv-seal { display: block; position: absolute; left: -6px; right: -6px; top: 18%; height: 34px; border-radius: 4px; background: repeating-linear-gradient(90deg, #ffd75e 0 12px, #ffb347 12px 24px); box-shadow: 0 2px 8px rgba(0, 0, 0, .3); opacity: 1; }
+.dx-rv[data-skin="card"] .dx-rv-card.is-front .dx-rv-seal { opacity: 0; }
+.dx-rv[data-skin="card"] .dx-rv-sheen { display: block; position: absolute; inset: 0; border-radius: 22px; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%); opacity: 0; pointer-events: none; mix-blend-mode: overlay; }
+.dx-rv[data-skin="card"] .dx-rv-stampbox .dx-stamp svg { filter: drop-shadow(0 0 8px currentColor); }
+
+/* ---------- C 紙本集章冊（paper） ---------- */
+[data-skin="paper"]:is(.dx, .dx-rv, .dx-sheet, .dx-shelf-dlg, .dx-cheer, .dx-tour) {
+  --r0: #2f6b78; --r1: #3f9a5b; --r2: #b8921c; --r3: #d8742a; --r4: #c8453a; --rs: #3c5aa6; --rp: #d0463a; --rg: #8a8f98;
+  --md-bg: #ffffff; --md-ink: #d0463a;
+  --dx-bg: #fdfcf6; --dx-tex: linear-gradient(90deg, transparent 30px, rgba(232, 120, 120, .35) 30px 31.5px, transparent 31.5px), repeating-linear-gradient(transparent 0 27px, #dfe8f0 27px 28px);
+  --dx-edge: inset 0 0 0 1px #e3e8ec, 0 2px 0 #e9ecef, 0 4px 0 #f3f4f6;
+  --dx-ink: #2c353f; --dx-ink2: #66717d; --dx-line: #c6d1db;
+  --dx-card: #ffffff; --dx-card-solid: #ffffff; --dx-card-line: #e1e6ea; --dx-card-shadow: 0 1px 2px rgba(40, 50, 60, .08);
+  --dx-pic-bg: #f3f5f7; --dx-sil: #39424c; --dx-slot: #7c8893; --dx-chip: #eef2f5;
+  --dx-red: #d0463a; --dx-st-bg: #fdf1ef;
+  --dx-cell: #f4f6f8; --dx-cell-line: #dfe5ea; --dx-cell-on: #d0463a;
+  --dx-bank: #e9eef2; --dx-water: #c4dcea; --dx-flow: #ffffff;
+  --dx-pack: linear-gradient(170deg, #ffffff, #eef1f4); --dx-pack-ink: #66717d; --dx-pack-bg: #ffffff; --dx-pack-edge: inset 0 0 0 1px #e1e6ea, 0 1px 2px rgba(40, 50, 60, .08);
+  --rv-scrim: rgba(30, 36, 44, .82); --rv-card-shadow: 0 14px 40px rgba(0, 0, 0, .3);
+  --rv-back: repeating-linear-gradient(transparent 0 23px, #dfe8f0 23px 24px), #fdfcf6; --rv-back-ink: #39424c; --rv-front: #fdfcf6; --rv-front-ink: #2c353f; --rv-front-ink2: #66717d;
+}
+:root[data-theme="dark"] [data-skin="paper"]:is(.dx, .dx-rv, .dx-sheet, .dx-shelf-dlg, .dx-cheer, .dx-tour) {
+  --r0: #74b9c6; --r1: #6cc489; --r2: #e2bf52; --r3: #f29d5c; --r4: #f27b6d; --rs: #8fa6ec; --rp: #ef6c57;
+  --r1-bg: #1f3527; --r2-bg: #3a3218; --r3-bg: #3d2818; --r4-bg: #3e201d; --md-bg: #1f252d; --md-ink: #ef6c57;
+  --dx-bg: #1a1f26; --dx-tex: linear-gradient(90deg, transparent 30px, rgba(232, 120, 120, .25) 30px 31.5px, transparent 31.5px), repeating-linear-gradient(transparent 0 27px, #252c35 27px 28px);
+  --dx-edge: inset 0 0 0 1px #2c343e; --dx-ink: #e4e9ee; --dx-ink2: #a3adb8; --dx-line: #3a4450;
+  --dx-card: #212831; --dx-card-solid: #212831; --dx-card-line: #313a45; --dx-card-shadow: none;
+  --dx-pic-bg: #262e38; --dx-sil: #e4e9ee; --dx-chip: #2a323c; --dx-red: #ef6c57; --dx-st-bg: #2a1f1f;
+  --dx-cell: #242b34; --dx-cell-line: #353e4a; --dx-cell-on: #d9594a;
+  --dx-bank: #27303a; --dx-water: #2e5466; --dx-flow: #79a7bb; --dx-pack-bg: #212831; --dx-pack-edge: inset 0 0 0 1px #313a45;
+  --rv-back: repeating-linear-gradient(transparent 0 23px, #2a323c 23px 24px), #1a1f26; --rv-back-ink: #e4e9ee; --rv-front: #1a1f26; --rv-front-ink: #e4e9ee; --rv-front-ink2: #a3adb8;
+}
+.dx[data-skin="paper"] .dx-h { text-decoration: underline wavy var(--dx-red) 1.4px; text-underline-offset: 7px; }
+.dx[data-skin="paper"] .dx-rv-tab { border-radius: 8px; }
+.dx[data-skin="paper"] :is(.dx-myst, .dx-set, .dx-team-card)::before { content: ""; position: absolute; top: -7px; left: 50%; width: 48px; height: 15px; background: rgba(255, 205, 110, .55); transform: translateX(-50%) rotate(-3deg); pointer-events: none; }
+.dx[data-skin="paper"] .dx-set:nth-child(even)::before { background: rgba(140, 200, 230, .5); transform: translateX(-50%) rotate(4deg); }
+.dx[data-skin="paper"] :is(.dx-set, .dx-team-card) { overflow: visible; }
+.dx[data-skin="paper"] .dx-stamp:not(.ink-pencil):not(.ink-none) svg { opacity: .9; }
+.dx[data-skin="paper"] .dx-myst-pic .dx-sil { opacity: .85; }
+.dx-rv[data-skin="paper"] .dx-rv-bk .dx-sil { color: transparent; stroke: var(--rv-back-ink); stroke-width: 1.3; }
+.dx-rv[data-skin="paper"] .dx-rv-bk .dx-sil use { fill: none; }

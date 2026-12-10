@@ -1,0 +1,79 @@
+# 一鍵自架組態：預設僅啟動核心網站服務；需要生物辨識或 AI 問問河時啟用對應 profile。
+#   僅核心網站：           docker compose up -d --build
+#   含生物聲音／相片辨識：  docker compose --profile bio up -d --build
+#   含 AI 問問河代理閘道：  docker compose --profile ai up -d --build
+#   全部啟用：             docker compose --profile bio --profile ai up -d --build
+services:
+  rivereye:
+    build:
+      context: .
+      dockerfile: Containerfile
+    restart: unless-stopped
+    ports:
+      - "${LISTEN_ADDR:-127.0.0.1}:${PORT:-8472}:8472"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      BIND: "0.0.0.0"
+      PORT: "8472"
+      DATA_DIR: "/data"
+      MODELS_DIR: "${MODELS_DIR:-/models}"
+    volumes:
+      - rivereye-data:/data
+      - ./bio/models:/models:ro
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  bio:
+    profiles: ["bio"]
+    build:
+      context: ./bio
+      dockerfile: Containerfile
+    restart: unless-stopped
+    environment:
+      BIO_TOKEN: "${BIO_TOKEN:?請先於 .env 設定 BIO_TOKEN}"
+    volumes:
+      - ./bio/models:/models:ro
+    read_only: true
+    tmpfs:
+      - /tmp:rw,size=32m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 760m
+
+  gateway:
+    profiles: ["ai"]
+    build:
+      context: ./gateway
+      dockerfile: Containerfile
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      BIND: "0.0.0.0"
+      PORT: "8480"
+      PIGW_DATA: "/data"
+      PIGW_CONFIG: "/config/projects.json"
+      RIVEREYE_AGENT_TOKEN: "${AGENT_TOKEN:?請先於 .env 設定 AGENT_TOKEN}"
+    volumes:
+      - gateway-data:/data
+      - ./gateway/projects.json:/config/projects.json:ro
+    read_only: true
+    tmpfs:
+      - /tmp:rw,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+
+volumes:
+  rivereye-data:
+  gateway-data:

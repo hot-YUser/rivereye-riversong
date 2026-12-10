@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 網頁的底色（styles.css 的 bg 代幣）。系統啟動畫面只有這個顏色、不放圖示，接著是同色的 WebView 與網頁的開場動畫：
+         點開 App 到開場是同一片顏色，不閃系統預設畫面或白畫面。深色在 values-night。 -->
+    <color name="bg">#EEF2F5</color>
+    <style name="River" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:windowSplashScreenBackground">@color/bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

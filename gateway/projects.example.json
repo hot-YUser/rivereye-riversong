@@ -1,0 +1,48 @@
+{
+  "rivereye": {
+    "base": "http://rivereye:8472",
+    "manifestPath": "/api/agent/manifest",
+    "toolPath": "/api/agent/tool/",
+    "tokenEnv": "RIVEREYE_AGENT_TOKEN",
+    "provider": "google",
+    "model": "gemini-2.5-flash",
+    "thinking": "medium",
+    "maxTokens": 4096,
+    "maxTurns": 8,
+    "maxToolCalls": 16,
+    "maxConcurrent": 8,
+    "toolTimeoutMs": 45000,
+    "completeThinking": "minimal",
+    "completeMaxTokens": 1000,
+    "completeConcurrent": 4,
+    "budget": {
+      "5h": 2,
+      "day": 4,
+      "week": 15,
+      "month": 35
+    }
+  },
+  "rivereyebg": {
+    "base": "http://rivereye:8472",
+    "manifestPath": "/api/agent/manifest?profile=week",
+    "toolPath": "/api/agent/tool/",
+    "tokenEnv": "RIVEREYE_AGENT_TOKEN",
+    "provider": "google",
+    "model": "gemini-2.5-flash",
+    "thinking": "low",
+    "maxTokens": 4096,
+    "maxTurns": 8,
+    "maxToolCalls": 16,
+    "maxConcurrent": 2,
+    "toolTimeoutMs": 45000,
+    "completeThinking": "low",
+    "completeMaxTokens": 2000,
+    "completeConcurrent": 2,
+    "budget": {
+      "5h": 1,
+      "day": 2,
+      "week": 8,
+      "month": 20
+    }
+  }
+}

@@ -1,0 +1,11 @@
+FROM docker.io/library/node:22-bookworm-slim
+WORKDIR /app
+COPY package.json ./
+RUN npm install --omit=dev --ignore-scripts && npm cache clean --force
+COPY server.mjs smoke.mjs ./
+RUN mkdir /data && chown node:node /data
+USER node
+ENV PORT=8480 BIND=0.0.0.0 PIGW_DATA=/data PIGW_CONFIG=/config/projects.json NODE_ENV=production
+VOLUME ["/data"]
+EXPOSE 8480
+CMD ["node", "server.mjs"]

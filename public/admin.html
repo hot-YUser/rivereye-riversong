@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef2f5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1820">
+<meta name="rivereye-shell" content="__SHELL_VERSION__">
+<meta name="robots" content="noindex">
+<title>後台｜聽見河唱</title>
+<link rel="icon" type="image/png" sizes="144x144" href="/icon-144.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/admin.css">
+<!--TAGS-->
+<script>(function (d) { d.className += ' js'; var t, c; try { t = localStorage.getItem('rivereye-theme'); c = localStorage.getItem('rivereye-accent-css'); } catch (e) {} d.setAttribute('data-theme', t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'); if (c) { var s = document.createElement('style'); s.id = 'accentCSS'; s.textContent = c; document.head.appendChild(s); } })(document.documentElement);</script>
+<script>/* 先驗後顯：沒有登入就同步跳登入頁（defer 腳本跑之前）；是不是管理員由 admin.js 向伺服器確認 */
+try { var s = JSON.parse(localStorage.getItem('rivereye-auth') || 'null'); if (!s || !s.token) location.replace('/login?next=' + encodeURIComponent(location.pathname + location.search)); } catch (e) { location.replace('/login?next=' + encodeURIComponent(location.pathname)); }</script>
+<script src="/auth.js" defer></script>
+<script src="/pwa.js" defer></script>
+<script src="/app.js" defer></script>
+<script src="/admin.js" defer></script>
+</head>
+<body class="admin">
+<a class="skip-link" href="#main">跳至主要內容</a>
+<header class="appbar">
+  <a class="appbar-brand" href="/" aria-label="回到聽見河唱首頁">
+    <img src="/logo.svg" alt="" width="32" height="32">
+    <span>聽見河唱</span>
+  </a>
+  <span class="adm-badge">後台</span>
+  <div class="app-status" role="status" aria-live="polite">
+    <span class="chip chip--offline" id="appOffline" hidden><span class="i i-offline"></span>離線</span>
+    <button class="chip chip--update app-ver" id="appVer" type="button" hidden></button>
+  </div>
+</header>
+<main id="main" class="wide adm-main" tabindex="-1">
+  <div id="admView" class="adm-view" aria-live="polite"><p class="adm-wait"><span class="skel skel--w60"></span><span class="skel"></span></p></div>
+</main>
+<nav class="tabbar adm-nav" id="admNav" aria-label="後台分區">
+  <a class="tab" href="/admin" data-sec="home"><span class="tab-ic"><span class="i i-chart"></span></span>總覽</a>
+  <a class="tab" href="/admin/review" data-sec="review"><span class="tab-ic"><span class="i i-check"></span></span>審查<span class="adm-count" id="admPending" hidden></span></a>
+  <a class="tab" href="/admin/feedback" data-sec="feedback"><span class="tab-ic"><span class="i i-chat-dots"></span></span>回饋<span class="adm-count" id="admFeedback" hidden></span></a>
+  <a class="tab" href="/admin/stories" data-sec="stories"><span class="tab-ic"><span class="i i-river"></span></span>故事</a>
+  <a class="tab" href="/admin/notices" data-sec="notices"><span class="tab-ic"><span class="i i-megaphone"></span></span>公告</a>
+  <a class="tab" href="/admin/users" data-sec="users"><span class="tab-ic"><span class="i i-user"></span></span>帳號</a>
+  <a class="tab" href="/admin/tools" data-sec="tools"><span class="tab-ic"><span class="i i-grid"></span></span>工具</a>
+</nav>
+</body>
+</html>

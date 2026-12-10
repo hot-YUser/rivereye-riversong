@@ -1,0 +1,984 @@
+{
+ "features": [
+  {
+   "attributes": {
+    "RES_NAME": "新山水庫",
+    "RV_NAME": "基隆河(大武崙溪)"
+   },
+   "geometry": {
+    "x": 121.711369,
+    "y": 25.133312
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "西勢水庫",
+    "RV_NAME": "基隆河(西勢溪)"
+   },
+   "geometry": {
+    "x": 121.735603,
+    "y": 25.08734
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "青潭堰",
+    "RV_NAME": "淡水河(新店溪)"
+   },
+   "geometry": {
+    "x": 121.544964,
+    "y": 24.943587
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "翡翠水庫",
+    "RV_NAME": "淡水河(北勢溪)"
+   },
+   "geometry": {
+    "x": 121.579609,
+    "y": 24.909296
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "石門水庫",
+    "RV_NAME": "淡水河(大漢溪)"
+   },
+   "geometry": {
+    "x": 121.24586,
+    "y": 24.811609
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "寶山水庫",
+    "RV_NAME": "頭前溪(柴梳溪)"
+   },
+   "geometry": {
+    "x": 121.042447,
+    "y": 24.749088
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "榮華壩",
+    "RV_NAME": "淡水河(大漢溪)"
+   },
+   "geometry": {
+    "x": 121.35156,
+    "y": 24.737207
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "大埔水庫",
+    "RV_NAME": "峨眉溪"
+   },
+   "geometry": {
+    "x": 120.983667,
+    "y": 24.673884
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "永和山水庫",
+    "RV_NAME": "中港溪(南庄溪)"
+   },
+   "geometry": {
+    "x": 120.922613,
+    "y": 24.661059
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "劍潭水庫",
+    "RV_NAME": "中港溪(南港溪)"
+   },
+   "geometry": {
+    "x": 120.901731,
+    "y": 24.62565
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "明德水庫",
+    "RV_NAME": "後龍溪(老田寮)"
+   },
+   "geometry": {
+    "x": 120.884714,
+    "y": 24.581885
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "鯉魚潭水庫",
+    "RV_NAME": "大安溪(景山溪)"
+   },
+   "geometry": {
+    "x": 120.783058,
+    "y": 24.343899
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "石岡壩",
+    "RV_NAME": "大甲溪"
+   },
+   "geometry": {
+    "x": 120.769391,
+    "y": 24.281635
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "德基水庫",
+    "RV_NAME": "大甲溪(志樂溪必坦溪)"
+   },
+   "geometry": {
+    "x": 121.167841,
+    "y": 24.255183
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "谷關水庫",
+    "RV_NAME": "大甲溪(小雪溪)"
+   },
+   "geometry": {
+    "x": 121.076235,
+    "y": 24.233469
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "霧社水庫",
+    "RV_NAME": "濁水溪(霧社溪)"
+   },
+   "geometry": {
+    "x": 121.136402,
+    "y": 23.980325
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "頭社水庫",
+    "RV_NAME": "濁水溪(大舌滿溪)"
+   },
+   "geometry": {
+    "x": 120.89486,
+    "y": 23.835559
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "成功水庫",
+    "RV_NAME": "港底溪"
+   },
+   "geometry": {
+    "x": 119.625507,
+    "y": 23.578443
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "東衛水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 119.597759,
+    "y": 23.568327
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "興仁水庫",
+    "RV_NAME": "雙港溪(大漢溪)"
+   },
+   "geometry": {
+    "x": 119.6051,
+    "y": 23.550211
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "蘭潭水庫",
+    "RV_NAME": "八掌溪"
+   },
+   "geometry": {
+    "x": 120.478079,
+    "y": 23.46763
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "仁義潭水庫",
+    "RV_NAME": "八掌溪"
+   },
+   "geometry": {
+    "x": 120.505526,
+    "y": 23.459278
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "鹿寮溪水庫",
+    "RV_NAME": "八掌溪(頭前溪)"
+   },
+   "geometry": {
+    "x": 120.477462,
+    "y": 23.385998
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "西安水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 119.49631,
+    "y": 23.36546
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "白河水庫",
+    "RV_NAME": "急水溪(白水溪)"
+   },
+   "geometry": {
+    "x": 120.471755,
+    "y": 23.356377
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "德元埤水庫",
+    "RV_NAME": "急水溪"
+   },
+   "geometry": {
+    "x": 120.33144,
+    "y": 23.263927
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "尖山埤水庫",
+    "RV_NAME": "急水溪(龜重溪)"
+   },
+   "geometry": {
+    "x": 120.392105,
+    "y": 23.264504
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "曾文水庫",
+    "RV_NAME": "曾文溪"
+   },
+   "geometry": {
+    "x": 120.535831,
+    "y": 23.248685
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "烏山頭水庫",
+    "RV_NAME": "曾文溪(官田溪)"
+   },
+   "geometry": {
+    "x": 120.368122,
+    "y": 23.203113
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "南化水庫",
+    "RV_NAME": "曾文溪(後堀溪)"
+   },
+   "geometry": {
+    "x": 120.538145,
+    "y": 23.089385
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "鏡面水庫",
+    "RV_NAME": "曾文溪(菜寮溪)"
+   },
+   "geometry": {
+    "x": 120.488086,
+    "y": 23.058156
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "虎頭埤水庫",
+    "RV_NAME": "鹽水溪(茄苓崁溪)"
+   },
+   "geometry": {
+    "x": 120.337392,
+    "y": 23.025629
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "阿公店水庫",
+    "RV_NAME": "阿公店溪(旺萊溪)"
+   },
+   "geometry": {
+    "x": 120.344626,
+    "y": 22.811506
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "澄清湖水庫",
+    "RV_NAME": "高屏溪"
+   },
+   "geometry": {
+    "x": 120.358068,
+    "y": 22.661078
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "鳳山水庫",
+    "RV_NAME": "高屏溪,東港溪"
+   },
+   "geometry": {
+    "x": 120.391965,
+    "y": 22.5349
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "東港溪攔河堰",
+    "RV_NAME": "東港溪"
+   },
+   "geometry": {
+    "x": 120.462169,
+    "y": 22.504437
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "龍鑾潭水庫",
+    "RV_NAME": "天然積水"
+   },
+   "geometry": {
+    "x": 120.735807,
+    "y": 21.9827
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "牡丹水庫",
+    "RV_NAME": "四重溪(牡丹溪)"
+   },
+   "geometry": {
+    "x": 120.78216,
+    "y": 22.132724
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "直潭壩",
+    "RV_NAME": "淡水河(新店溪)"
+   },
+   "geometry": {
+    "x": 121.531897,
+    "y": 24.926617
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "粗坑壩",
+    "RV_NAME": "淡水河(新店溪)"
+   },
+   "geometry": {
+    "x": 121.546647,
+    "y": 24.914975
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "桂山壩",
+    "RV_NAME": "淡水河(南勢溪)"
+   },
+   "geometry": {
+    "x": 121.546328,
+    "y": 24.871978
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "阿玉壩\n",
+    "RV_NAME": "淡水河(桶後溪)"
+   },
+   "geometry": {
+    "x": 121.587396,
+    "y": 24.849951
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "羅好壩",
+    "RV_NAME": "淡水河(南勢溪)"
+   },
+   "geometry": {
+    "x": 121.526268,
+    "y": 24.831498
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "青山壩",
+    "RV_NAME": "大甲溪"
+   },
+   "geometry": {
+    "x": 121.160454,
+    "y": 24.252986
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "天輪壩",
+    "RV_NAME": "大甲溪(十文溪)"
+   },
+   "geometry": {
+    "x": 121.015202,
+    "y": 24.210745
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "銃櫃壩",
+    "RV_NAME": "濁水溪(銃櫃溪)"
+   },
+   "geometry": {
+    "x": 120.863212,
+    "y": 23.815804
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "武界壩",
+    "RV_NAME": "濁水溪(萬大溪)"
+   },
+   "geometry": {
+    "x": 121.057695,
+    "y": 23.914706
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "明湖下池水庫",
+    "RV_NAME": "濁水溪(水里溪)"
+   },
+   "geometry": {
+    "x": 120.870339,
+    "y": 23.854502
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "內埔子水庫",
+    "RV_NAME": "朴子溪"
+   },
+   "geometry": {
+    "x": 120.493587,
+    "y": 23.530165
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "觀音湖水庫",
+    "RV_NAME": "後勁溪(獅龍溪)"
+   },
+   "geometry": {
+    "x": 120.367889,
+    "y": 22.707766
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "溪畔壩",
+    "RV_NAME": "立霧溪"
+   },
+   "geometry": {
+    "x": 121.58358,
+    "y": 24.176943
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "龍溪壩",
+    "RV_NAME": "木瓜溪(龍溪)"
+   },
+   "geometry": {
+    "x": 121.409988,
+    "y": 24.022409
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "水簾壩",
+    "RV_NAME": "木瓜溪"
+   },
+   "geometry": {
+    "x": 121.430258,
+    "y": 24.000686
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "美濃湖水庫",
+    "RV_NAME": "高屏溪"
+   },
+   "geometry": {
+    "x": 120.553071,
+    "y": 22.908051
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "小池水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 119.509104,
+    "y": 23.610563
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "七美水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 119.434176,
+    "y": 23.210848
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "日月潭水庫",
+    "RV_NAME": "濁水溪"
+   },
+   "geometry": {
+    "x": 120.901947,
+    "y": 23.862216
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "鳶山堰",
+    "RV_NAME": "淡水河(大漢溪)"
+   },
+   "geometry": {
+    "x": 121.342382,
+    "y": 24.930717
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "石門後池堰",
+    "RV_NAME": "淡水河(大漢溪)"
+   },
+   "geometry": {
+    "x": 121.253454,
+    "y": 24.823159
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "羅東攔河堰",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 121.753415,
+    "y": 24.702899
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "寶山第二水庫",
+    "RV_NAME": "中港溪(石井溪)"
+   },
+   "geometry": {
+    "x": 121.043384,
+    "y": 24.720937
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "隆恩堰",
+    "RV_NAME": "頭前溪"
+   },
+   "geometry": {
+    "x": 121.03693,
+    "y": 24.797148
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "田美攔河堰",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 121.006809,
+    "y": 24.628445
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "士林攔河堰",
+    "RV_NAME": "大安溪"
+   },
+   "geometry": {
+    "x": 120.936579,
+    "y": 24.344041
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "馬鞍壩",
+    "RV_NAME": "大甲溪"
+   },
+   "geometry": {
+    "x": 120.914351,
+    "y": 24.184102
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "桶頭攔河堰",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 120.659218,
+    "y": 23.645878
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "集集攔河堰",
+    "RV_NAME": "濁水溪"
+   },
+   "geometry": {
+    "x": 120.763514,
+    "y": 23.81836
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "湖山水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 120.630415,
+    "y": 23.691057
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "甲仙攔河堰",
+    "RV_NAME": "旗山溪"
+   },
+   "geometry": {
+    "x": 120.583749,
+    "y": 23.084733
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "高屏溪攔河堰",
+    "RV_NAME": "高屏溪"
+   },
+   "geometry": {
+    "x": 120.438565,
+    "y": 22.686058
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "酬勤水庫",
+    "RV_NAME": "流麻溝"
+   },
+   "geometry": {
+    "x": 121.500611,
+    "y": 22.673125
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "烏溝蓄水塘",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 119.53606,
+    "y": 23.366505
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "鹽水埤水庫",
+    "RV_NAME": "鹽水溪(茄苓崁溪)"
+   },
+   "geometry": {
+    "x": 120.338477,
+    "y": 23.043014
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "玉峰堰",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 120.364774,
+    "y": 23.102895
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "明潭下池水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 120.868947,
+    "y": 23.836049
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "木瓜壩",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 121.415558,
+    "y": 24.002312
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "南溪壩",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 121.60709,
+    "y": 24.333181
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "后沃水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 119.923608,
+    "y": 26.161529
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "津沙一號水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 119.914769,
+    "y": 26.148298
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "津沙水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 119.915529,
+    "y": 26.144455
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "勝利水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 119.935978,
+    "y": 26.152588
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "儲水沃水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 119.916771,
+    "y": 26.153427
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "板里水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 119.974232,
+    "y": 26.222012
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "東湧水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 120.492433,
+    "y": 26.369667
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "秋桂山水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 119.924935,
+    "y": 26.167458
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "太湖水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 118.428999,
+    "y": 24.438864
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "擎天水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 118.398614,
+    "y": 24.463563
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "榮湖水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 118.409409,
+    "y": 24.488138
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "金沙水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 118.401762,
+    "y": 24.494621
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "山西水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 118.430034,
+    "y": 24.507221
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "田埔水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 118.457888,
+    "y": 24.478451
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "陽明湖水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 118.432099,
+    "y": 24.459759
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "金湖水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 118.456738,
+    "y": 24.433018
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "蘭湖水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 118.382198,
+    "y": 24.452487
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "瓊林水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 118.3719,
+    "y": 24.450509
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "蓮湖",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 118.251356,
+    "y": 24.450757
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "菱湖",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 118.244176,
+    "y": 24.448327
+   }
+  },
+  {
+   "attributes": {
+    "RES_NAME": "西湖水庫",
+    "RV_NAME": " "
+   },
+   "geometry": {
+    "x": 118.229445,
+    "y": 24.435227
+   }
+  }
+ ]
+}

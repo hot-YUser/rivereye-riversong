@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eef2f5">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1820">
+<meta name="rivereye-shell" content="__SHELL_VERSION__">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="聽見河唱">
+<title>聽見河唱～共創河川聲景地圖</title>
+<meta name="description" content="聽見河唱：錄下河邊的聲音，立刻聽出是什麼生物；記錄到地圖上，和大家一起畫出河川的聲景地圖。">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="144x144" href="/icon-144.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="apple-touch-startup-image" media="(orientation: portrait)" href="/splash-portrait.png">
+<link rel="apple-touch-startup-image" media="(orientation: landscape)" href="/splash-landscape.png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/dex.css">
+<link rel="stylesheet" href="/dex-skin.css">
+<script>(function (d) { d.className += ' js'; var t, c; try { t = localStorage.getItem('rivereye-theme'); c = localStorage.getItem('rivereye-accent-css'); } catch (e) {} d.setAttribute('data-theme', t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'); if (c) { var s = document.createElement('style'); s.id = 'accentCSS'; s.textContent = c; document.head.appendChild(s); } })(document.documentElement);</script>
+<script>(function (d) { var r; try { if (localStorage.getItem('rivereye-mascot') === 'off') d.classList.add('yz-off'); r = sessionStorage.getItem('rivereye-splash-resume'); sessionStorage.removeItem('rivereye-splash-resume'); } catch (e) {} if (r && Date.now() - r < 3000) { d.classList.add('has-splash', 'splash-resume'); return; } var n = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], t = n ? n.type : ''; if (t === 'back_forward' || /[?&]shared=/.test(location.search) || (t !== 'reload' && document.referrer.indexOf(location.origin + '/') === 0)) return; d.classList.add('has-splash'); var u = navigator.userAgent, v = /EdgA\//.test(u) ? 'edge' : /Chrome\//.test(u) && !/SamsungBrowser|OPR\/|YaBrowser|UCBrowser|RiverEyeApp/.test(u) ? 'chrome' : ''; if (v && /Android/.test(u) && d.getAttribute('data-theme') !== 'dark' && matchMedia('(display-mode: standalone)').matches) { d.classList.add('splash-hand', 'hand-' + v); var dy = function () { var t = screen.height - innerHeight; d.style.setProperty('--hand-dy', Math.min(40, Math.max(0, (t - (v === 'edge' ? 16 : 48)) / 2)) + 'px'); }; dy(); requestAnimationFrame(dy); addEventListener('resize', dy); } if (!document.hidden) return; d.classList.add('splash-wait'); document.addEventListener('visibilitychange', function w() { if (document.hidden) return; d.classList.remove('splash-wait'); document.removeEventListener('visibilitychange', w); }); })(document.documentElement);</script>
+<!--TAGS-->
+<script src="/motion.js" defer></script>
+<script src="/splash.js" defer></script>
+<script src="/mascot.js" defer></script>
+<script src="/auth.js" defer></script>
+<script src="/pwa.js" defer></script>
+<script src="/outbox.js" defer></script>
+<script src="/perm.js" defer></script>
+<script src="/wav.js" defer></script>
+<script src="/listen.js" defer></script>
+<script src="/align.js" defer></script>
+<script src="/voice.js" defer></script>
+<script src="/rich.js" defer></script>
+<script src="/notices.js" defer></script>
+<script src="/exif.js" defer></script>
+<script src="/photo.js" defer></script>
+<script src="/river-suggest.js" defer></script>
+<script src="/report.js" defer></script>
+<script src="/map.js" defer></script>
+<script src="/map-info.js" defer></script>
+<script src="/river.js" defer></script>
+<script src="/story.js" defer></script>
+<script src="/time.js" defer></script>
+<script src="/chat.js" defer></script>
+<script src="/stats.js" defer></script>
+<script src="/feedback.js" defer></script>
+<script src="/dex-art.js" defer></script>
+<script src="/dex-reveal.js" defer></script>
+<script src="/dex.js" defer></script>
+<script src="/collect.js" defer></script>
+<script src="/app.js" defer></script>
+<script src="/guide.js" defer></script>
+</head>
+<body>
+<svg class="yz2d-defs" aria-hidden="true"><defs><g id="yz2d" stroke="#2c2321" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path fill="#b5663b" d="M37 86C30 84 23 78 20 70C27 70 33 73 37 77C36 72 37 67 40 64C43 70 45 76 44 83Z"/><path fill="#4f505b" d="M38 80C29 81 21 88 20 96C23 98 26 97 28 95C28 99 31 101 33 99C34 101 38 101 39 98C42 98 44 95 44 92Z"/><path fill="none" stroke-width="5" d="M55 101V111M65 101V111M51 112H60M61 112H71"/><path fill="none" stroke="#f0b33c" stroke-width="2.2" d="M55 101V111M65 101V111M51 112H60M61 112H71"/><ellipse fill="#4f505b" cx="59" cy="84" rx="24" ry="22"/><path fill="#fbf7f0" stroke="none" d="M50 72C54 66 75 66 80 76C83 86 80 98 70 104C62 107 52 103 50 94C48 86 47 78 50 72Z"/><path fill="none" d="M58 107C66 107 76 104 80 95"/><path fill="#8db35c" d="M40 70C52 76 70 76 84 68L85 74C70 82 52 82 39 76Z"/><path fill="#8db35c" d="M66 77L84 72L79 92Z"/><path fill="none" stroke="#fbf7f0" stroke-width="1.6" d="M70 79C72 77 74 80 76 78C78 76 80 79 81 77M72 84C73 82 75 85 77 83C78 82 79 83 79 83"/><path fill="#4f505b" d="M82 76C90 78 96 86 95 94C92 96 90 95 89 93C89 97 86 99 84 97C83 99 80 99 79 96C78 92 79 82 82 76Z"/><circle fill="#4f505b" cx="62" cy="42" r="29"/><path fill="#fbf7f0" stroke="none" d="M35 49C39 35 57 25 80 24C88 30 92 38 91 47C89 60 78 70 63 70C48 70 36 62 35 49Z"/><circle fill="none" cx="62" cy="42" r="29"/><ellipse fill="#f79999" stroke="none" opacity=".75" cx="69" cy="56" rx="5.5" ry="3.8"/><path fill="#e35745" stroke="none" d="M79 29C84 27 88 31 87 36C86 40 84 43 82 45C79 42 77 38 77 34C77 31 78 30 79 29Z"/><path fill="#f6bc3a" stroke-width="2.2" d="M80 40.5C87 41 93 44 98 47.5C93 51.5 87 53 80 52.5C78 49 78 44 80 40.5Z"/><path fill="none" stroke-width="1.3" d="M81 47.5C87 47.6 92 47.8 96 47.6"/><ellipse fill="#1b181a" stroke="none" cx="63" cy="43" rx="4.4" ry="5.6"/><circle fill="#fff" stroke="none" cx="64.6" cy="40.8" r="1.8"/><circle fill="#fff" stroke="none" cx="61.8" cy="45.6" r=".9"/></g></defs></svg>
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-bg"></div>
+  <i class="sp-hand"><svg viewBox="0 0 1254 1254"><use href="#lg-hill"/><use href="#lg-hill-r"/><use href="#lg-river"/><use href="#lg-wave"/><use href="#lg-wave-r"/><use href="#lg-mic"/><use href="#lg-note"/><use href="#lg-note-r"/></svg></i>
+  <div class="splash-say">
+    <div class="splash-now"><div class="splash-wave"></div><b class="splash-ring"></b><div class="splash-year"></div></div>
+    <p class="splash-line">記錄這一刻</p>
+    <p class="splash-line">留給十年後的自己</p>
+  </div>
+  <div class="splash-mark"><div class="splash-tile">
+    <svg class="sp-hill" viewBox="100 588 421 174" style="--x:100;--y:588;--w:421;--h:174"><path id="lg-hill" fill="#698451" d="M140 758C182 758 248 737 308 725C378 711 426 706 487 697C541 689 513 676 476 675C376 672 348 592 249 592C159 592 104 663 104 727C104 752 119 758 140 758Z"/></svg>
+    <svg class="sp-hill sp-hill-r" viewBox="689 567 465 228" style="--x:689;--y:567;--w:465;--h:228"><path id="lg-hill-r" fill="#5e7946" d="M1012 755L1019 732L1018 723L1014 708C989 690 978 668 989 648C1000 628 966 630 953 626C965 625 969 625 981 622C997 618 1005 628 1005 638C1005 646 997.1 655.3 1000 660C1002.1 663.4 1007 662 1011 662C1026 662 1039 677 1047 689C1053 698 1065 723 1065 730C1065 738 1048 722 1044 721L1032 717L1036 731L1033 757L1044 759C1081 762 1150 818 1150 749C1150 674 1091 571 988 571C919 571 870 618 819 652C786 674 869 662 869 687C869 703 763 748 729 760C647 789 728 791 758 791C868 791 928 763 1012 755Z"/><path class="sp-heron" fill="#5e7946" stroke="#5e7946" stroke-width="8" stroke-linejoin="round" d="M1012 755L1019 732L1018 723L1014 708C989 690 978 668 989 648C1000 628 966 630 953 626C965 625 969 625 981 622C997 618 1005 628 1005 638C1005 646 997.1 655.3 1000 660C1002.1 663.4 1007 662 1011 662C1026 662 1039 677 1047 689C1053 698 1065 723 1065 730C1065 738 1048 722 1044 721L1032 717L1036 731L1033 757Z"/></svg>
+    <svg class="sp-river" viewBox="149 659 955 460" style="--x:149;--y:659;--w:955;--h:460"><path id="lg-river" fill="#3b7eaf" d="M909 1077C916 1070 933 1064 946 1060C1011 1040 1095 1009 1095 955C1095 824 747 818 676 813C662 812 606 807 606 791C606 761 796 725 796 696C796 657 612 663 576 663C570 663 551 664 551 671C551 679 592 677 592 688C592 697 547 705 524 709C455 721 220 748 220 831C220 923 453 915 507 917C531 918 612 920 612 933C612 942 565 949 558 950C448 965 302.2 990.1 216 1074C203 1086.6 201.1 1089.6 182 1095C176.7 1096.5 153 1102 153 1107C153 1114 191.3 1111.7 205 1111C390.4 1101.3 530 1102 712 1107C825 1110 957.7 1116.3 1056 1114C1063.5 1113.8 1099 1114 1100 1108C1101 1102 1068 1098 1061 1097C1005 1089 943 1089 909 1077ZM444 759C423 769 377 789 377 817C377 871 537 882 567 887C525 890 483 891 440 885C295 865 319 781 444 759ZM738 970C669 1031 564.7 1021.8 483 1066C478 1068.7 467 1074 463 1076C552 1000 652 1017 738 970ZM677 1069C722 1009 819 997 879 965C894 957 914 943 914 924C914 878 820 855 776 848C797 847 820 850 845 854C939 869 1017 948 887 990C825 1010 744.1 1023.8 686 1064C683.1 1066 680 1068 677 1069Z"/></svg>
+    <svg class="sp-wave" viewBox="274 405 247 175" style="--x:274;--y:405;--w:247;--h:175"><path id="lg-wave" fill="#3b7eaf" d="M278.5 542C281 541.5 283.4 535.9 285 533C323.8 462.7 417.8 409.1 500.5 421C502.5 421.3 511 422.5 511 417C511 412 504.5 412.5 499.5 411.5C417.5 395.5 317 451.5 283.5 521.5C281.5 525.7 275.5 538.5 278.5 542ZM307.5 576C310 575.5 310.7 574.2 312.5 572C328.4 552.6 361.5 529 384.5 517.5C388.5 515.5 393.5 514 393.5 509C393.5 496 355 523 350 526.5C340 533.5 301 564.5 307.5 576ZM422 501C427.5 501 468 482 502.5 478.5C522 476.5 521 468.5 507.5 468.5C489.5 468.5 458 476 432.5 486.5C424 490 418 491 418 496C418 498.5 419.5 501 422 501Z"/></svg>
+    <svg class="sp-wave sp-wave-r" viewBox="729 294 252 181" style="--x:729;--y:294;--w:252;--h:181"><path id="lg-wave-r" fill="#3b7eaf" d="M976.5 302.5C974.5 298 957 298 952 298C911 298 873 319.5 842.5 346C812 372.5 791 404 741.5 408.5C730 409.5 731.5 417.5 743.5 417.5C778.5 417.5 805 398 827.5 376C868 336.5 907.9 307.2 967.5 305C970.8 304.9 974.5 305 976.5 302.5ZM740.5 471C776 471 811.5 458.5 836 439.5C860.5 420.5 852 422 882.5 403C901 391.5 881.1 387.1 856.5 408.5C855.8 409.1 840.5 422.3 838 424.5C810.6 448.6 775 459.5 741.5 463C727 464.5 733 471 740.5 471Z"/></svg>
+    <svg class="sp-mic" viewBox="473 257 306 415" style="--x:473;--y:257;--w:306;--h:415"><path id="lg-mic" fill="#14406d" d="M526 325H593A19 19 0 0 1 593 363H518V383H593A19 19 0 0 1 593 421H518V441H593A19 19 0 0 1 593 479H527C541 528 579 562 628 562C691 562 725 504 725 463V343C725 292 676 261 629 261C583 261 547 285 526 325ZM626 593C569 593 521 564 509 506C504 482 477 486 477 506C477 530 498 565 514 581C539 606 565 616 598 622V643C598 661 576 654 576 664C576 669 614 668 626 668C638 668 676 669 676 664C676 654 654 661 654 643V622C687 616 713 606 738 581C754 565 775 530 775 506C775 486 748 482 743 506C731 564 683 593 626 593Z"/></svg>
+    <svg class="sp-note" viewBox="370 456 80 111" style="--x:370;--y:456;--w:80;--h:111"><path id="lg-note" fill="#14406d" d="M404.5 525.5C373.5 523.5 363 563.5 389.5 563.5C405 563.5 420 548 418 537L407 478C417.5 477 426 469.5 433.5 469.5C439 469.5 447 473 446 467C443.5 452 411.5 466 410 466C408 466 393 459 395 470.5Z"/></svg>
+    <svg class="sp-note sp-note-r" viewBox="851 331 154 162" style="--x:851;--y:331;--w:154;--h:162"><path id="lg-note-r" fill="#14406d" d="M894 444C853.5 438.5 840.5 489 874.5 489C891 489 906.5 475.5 907.5 463L912.5 397C912.5 396.5 914 395 915.5 394.5L984 376.5L981.5 423.5C940 418.5 927.5 468.5 961 468.5C977.5 468.5 994 452.5 994.5 442.5L1001 341C1001 338 996 333.5 990 335L906.5 356.5C904.5 357 899.5 362 899.5 365Z"/></svg>
+  </div><i class="sp-yz"><svg viewBox="0 0 120 120"><use href="#yz2d"/></svg></i></div>
+  <p class="splash-name">聽見河唱</p>
+  <span class="splash-skip">略過</span>
+</div>
+<a class="skip-link" href="#main">跳至主要內容</a>
+
+<header class="appbar">
+  <a class="appbar-brand i-back" href="/" aria-label="聽見河唱首頁">
+    <img src="/logo.svg" alt="" width="32" height="32">
+    <span>聽見河唱</span>
+  </a>
+  <div class="app-status" role="status" aria-live="polite">
+    <span class="chip chip--offline" id="appOffline" hidden><span class="i i-offline"></span>離線</span>
+    <a class="chip chip--pending" id="appPending" href="/report" hidden></a>
+    <button class="chip chip--update app-ver" id="appVer" type="button" hidden></button>
+  </div>
+  <div class="appbar-auth" id="authSlot"></div>
+</header>
+
+<main id="main" class="wide" tabindex="-1">
+  <div id="homeView" class="home">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-show" id="heroShow" aria-hidden="true"></div>
+      <h1 class="hero-title" id="heroTitle">聽見河唱<span class="sr-only">～</span><span class="hero-sub">共創河川聲景地圖</span></h1>
+      <a class="hero-cap" id="heroCap" href="/" hidden><span class="i i-pin"></span><span id="heroCapText"></span><span class="i i-chevron"></span></a>
+      <button class="hero-play" id="heroPlay" type="button" hidden><span class="play-ic"><span class="i i-play"></span></span><span id="heroPlayText"></span></button>
+      <div class="hero-controls hero-two">
+        <div class="hero-act">
+          <button class="shutter" type="button" data-listen aria-label="聽：辨識是什麼生物的聲音"><span class="shutter-ring"><span class="shutter-core"><span class="i i-listen"></span></span></span><span class="shutter-label">聽</span></button>
+          <button class="hero-link" type="button" data-pick="audio">錄音檔</button>
+        </div>
+        <div class="hero-act">
+          <button class="shutter" type="button" data-pick="camera" aria-label="拍照"><span class="shutter-ring"><span class="shutter-core"><span class="i i-camera"></span></span></span><span class="shutter-label">拍</span></button>
+          <button class="hero-link" type="button" data-pick="library">相簿</button>
+        </div>
+      </div>
+    </section>
+    <a class="resume" id="resumeReport" href="/report" hidden><span class="i i-clock"></span>繼續未完成的紀錄<span class="i i-chevron"></span></a>
+    <p class="safety"><span class="i i-shield"></span>請在岸上記錄，勿進入河道</p>
+
+    <section class="ask-home" aria-label="問問河">
+      <form class="ask" id="homeAsk" action="/chat">
+        <span class="i i-spark"></span>
+        <input name="q" type="text" placeholder="問問河：水情、生態、找誰" autocomplete="off" enterkeyhint="send" maxlength="4000" aria-label="問問河">
+        <button class="ask-mic" id="homeMic" type="button" aria-label="按住講話" aria-pressed="false" hidden><span class="i i-mic"></span></button>
+        <button class="ask-go" type="submit" aria-label="問"><span class="i i-send"></span></button>
+      </form>
+      <div class="ask-tips" id="homeTips">
+        <button class="chip-btn" type="button" data-q="哪裡正在下大雨？">哪裡正在下大雨？</button>
+        <button class="chip-btn" type="button" data-q="筏子溪現在怎麼樣？">筏子溪現在怎麼樣？</button>
+        <button class="chip-btn" type="button" data-q="在河邊看到死魚可以找誰？">看到死魚可以找誰？</button>
+      </div>
+    </section>
+
+    <section class="block rail" id="feed" aria-labelledby="feedTitle">
+      <div class="block-head"><h2 id="feedTitle"><span class="i i-sound"></span>聽見・看見</h2><span class="block-sub" id="feedSub"></span><a class="more" href="/map">地圖</a></div>
+      <div class="feed" id="feedList">
+        <div class="feed-item feed-skel" aria-hidden="true"><div class="feed-thumb"></div><div class="feed-body"><span class="skel skel--w60"></span><span class="skel"></span></div></div>
+        <div class="feed-item feed-skel" aria-hidden="true"><div class="feed-thumb"></div><div class="feed-body"><span class="skel skel--w60"></span><span class="skel"></span></div></div>
+        <div class="feed-item feed-skel" aria-hidden="true"><div class="feed-thumb"></div><div class="feed-body"><span class="skel skel--w60"></span><span class="skel"></span></div></div>
+      </div>
+    </section>
+
+    <section class="block rail" id="timeRail" aria-labelledby="timeTitle">
+      <div class="block-head"><h2 id="timeTitle"><span class="i i-history"></span>時光</h2><a class="more" href="/time">全部</a></div>
+      <div class="time-home" id="timeHome"></div>
+    </section>
+
+    <section class="block home-story" aria-labelledby="storyTitle">
+      <div class="block-head"><h2 id="storyTitle"><span class="i i-book"></span>河川故事</h2><a class="more" href="/story">全部</a></div>
+      <section class="story-home" id="storyHome" aria-label="河川故事"></section>
+    </section>
+
+    <section class="block" id="notice-summary" aria-labelledby="noticeTitle" hidden>
+      <div class="block-head"><h2 id="noticeTitle">最新公告</h2><a class="more" href="/notice">全部公告</a></div>
+      <ol class="notice-list" id="noticePreview"></ol>
+    </section>
+
+    <p class="about">聽見河唱～共創河川聲景地圖 <span id="appVerText"></span></p>
+    <p class="about about-links"><a href="/faq">常見問題</a>・<a href="/stats">統計</a>・<a href="/week">每週河川</a>・<a href="/data">資料來源</a>・<button type="button" id="guideAgain">新手教學</button>・<a href="/mascot">秧仔互動指南</a>・<button type="button" data-feedback>意見回饋</button></p>
+  </div>
+
+  <div id="timeView" hidden><div id="timePage"></div></div>
+
+  <div id="collectView" hidden><div id="collectPage"></div></div>
+
+  <div id="faqView" hidden>
+    <h1 class="screen-title screen-head" id="faqTitle">常見問題</h1>
+    <section id="faq" aria-labelledby="faqTitle">
+      <div class="faq-cols"><div>
+        <h3 class="faq-cat">記錄</h3>
+        <div class="group i-chevron">
+          <details class="faq-item" id="faq-listen"><summary>按「聽」之後發生什麼事？</summary>
+            <div><p>開始錄音，畫面上的聲譜圖即時捲動，專門辨識動物叫聲的模型邊聽邊認，聽到的鳥、蛙、蟲一個個跳出來。停下來後，整段再確認一次，結果卡標出每個物種在第幾秒，點時間就從那裡播放，點名字看物種卡。最長一分鐘。也可以按「錄音檔」選手機裡已經錄好的聲音（m4a、mp3、wav 等，最長 5 分鐘；超過一分鐘時每一分鐘都辨識，留下物種最多的那一分鐘，可以改選），或在錄音 App 裡按「分享」給聽見河唱（安裝成 App 之後）。</p>
+              <p>辨識用兩個模型：BirdNET（康乃爾大學鳥類學研究室與開姆尼茨工業大學，CC BY-NC-SA 4.0）與 Google 的 Perch，只保留臺灣有紀錄的物種。鳥類需兩個模型都聽到、而且附近近期有人記錄過（eBird）才標「很可能」；蛙類高信心或附近有紀錄（臺灣生物多樣性資訊聯盟）標「很可能」；鳴蟲僅標「可能」；急流水聲容易遮蔽鳥蛙叫聲，錄音時可稍微離急流遠一點。這些都是模型的推測，不是鑑定結果；審查時管理員可以確認或否定。</p>
+              <p>第一次按「聽」時，會在背景下載約 50 MB 的 BirdNET 模型（手機開了省流量模式就不下載）；下載好之後在手機上就能辨識，沒有網路也聽得出鳥叫。還沒下載好、手機太慢或要確認時，聲音會送到本站的伺服器辨識，辨識完就丟掉，不會保存；按「送出紀錄」才會把這段聲音存成紀錄。</p>
+              <p>物種卡的相片與保育等級來自 iNaturalist（臺灣紅皮書），介紹來自維基百科，參考錄音來自 xeno-canto 與 iNaturalist，都只放開放授權的內容並標示作者。</p></div></details>
+          <details class="faq-item"><summary>可以記錄哪些事？</summary>
+            <div><p>聽到的、看到的都可以：鳥叫、蛙鳴、流水聲、風景、活動，或垃圾、油污、泡沫、異味、死魚、噪音等需要關注的狀況。一則紀錄是一段聲音或幾張相片（或兩者都有），公開後成為地圖上的一個點。</p></div></details>
+          <details class="faq-item" id="faq-tags"><summary>標籤怎麼選？</summary>
+            <div><p>標籤都是選填，一則可以勾很多個，例如拍水鳥時看到油污，就勾「鳥類」和「油污」。辨識聽到的生物類群與聲音（流水、雨聲、引擎聲…）會先幫你勾好，旁邊標 ✦；那只是建議，不對就拿掉，以你的選擇為準。送出後模型若還發現別的，只會列成建議，你可以在「我的」決定要不要加上。</p></div></details>
+          <details class="faq-item"><summary>一定要登入嗎？</summary>
+            <div><p>不用，可以匿名記錄。登入後，紀錄會連結到你的帳號，也能在右上角的「我的」修改標籤。</p></div></details>
+          <details class="faq-item"><summary>一則紀錄可以放幾張相片？</summary>
+            <div><p>零到十張，可以只有聲音。同一則的相片需在 300 公尺內、一小時內拍攝，超過請分開記錄。</p></div></details>
+          <details class="faq-item"><summary>為什麼一定要有位置？</summary>
+            <div><p>每則紀錄都是地圖上的一個點，有位置大家才看得到在哪裡。聆聽時會用錄音當下的定位，相片有位置也會自動帶入；沒有的話按「目前位置」，或「在地圖上選」。河川會依位置自動帶入。</p></div></details>
+          <details class="faq-item"><summary>為什麼 Android 讀不到相片的位置？</summary>
+            <div><p>Android 的瀏覽器會移除相簿相片的位置。改用聽見河唱 App，或在「Files」選相片後分享給聽見河唱，就能保留位置。</p></div></details>
+          <details class="faq-item" id="faq-perm"><summary>定位、麥克風或相機不能用？</summary>
+            <div><p>本站用定位帶入紀錄的位置，用麥克風聆聽與按住講話，用相機對準舊相片拍；第一次用到時才會詢問。不允許也能記錄：位置可以在地圖上選，也可以改用打字。</p>
+              <p>按過「不允許」之後，要到設定重新開啟：</p>
+              <ul><li>瀏覽器：點網址旁的鎖頭 › 權限，改成允許。加入主畫面的聽見河唱和瀏覽器共用同一份設定，用瀏覽器打開本站改就好。</li>
+                <li>聽見河唱 App：按「沒有○○權限」旁的「設定」，或到手機的「設定 › 應用程式 › 聽見河唱 › 權限」。</li></ul>
+              <p>網站已經允許還是不行，多半是瀏覽器本身沒有手機的權限：到手機的「設定 › 應用程式」找到 Chrome（或你用的瀏覽器）› 權限 開啟。定位另外要開啟手機的定位服務。</p></div></details>
+          <details class="faq-item"><summary>沒有網路可以記錄嗎？</summary>
+            <div><p>可以。紀錄會先存在手機，連線後自動送出、在伺服器辨識。送不出去的會留在「待傳紀錄」，不會自動刪除，可以編輯後重送。</p></div></details>
+          <details class="faq-item"><summary>「附近水情」是什麼？</summary>
+            <div><p>有了位置後，會列出附近水利署測站的即時水位與監視影像。水位是未經品管的原始值，也不等於紀錄地點的水深，僅供參考。</p></div></details>
+          <details class="faq-item"><summary>記錄後會發生什麼事？</summary>
+            <div><p>先經過審查，通過後公開在最新紀錄與地圖上。登入後送出的紀錄，可在「我的」查看審查進度。紀錄是現場觀察，不代表污染判定。</p></div></details>
+          <details class="faq-item" id="faq-withdraw"><summary>送出之後可以撤銷嗎？</summary>
+            <div><p>可以。登入時在「我的」的紀錄清單按「撤銷」；沒有登入的話，只能在送出的那支手機、那個瀏覽器，記錄頁的「已送出」撤銷。審查中的撤銷就是取消送審，已公開的會從地圖與動態拿掉；相片與錄音一起刪掉，不能復原。</p></div></details>
+          <details class="faq-item" id="faq-report-ai"><summary>紀錄送出後，AI 會做什麼？</summary>
+            <div><p>有相片或說明的紀錄，審查之前 AI 會看相片與你寫的說明，整理成固定的格式：一句摘要、看得到的垃圾種類與數量、死魚條數、水色、需要處理的程度，並標出相片裡清楚的人臉與車牌，幫助審查與統計。整理的結果經審查確認後才公開、才算進統計。只有聲音、沒有說明的紀錄不會交給 AI。</p>
+              <p>AI 沒有受過物種辨識的專門訓練，所以不自己判斷是哪一種生物，只分成魚、鳥、植物等大類；物種交給專門的聲音與影像辨識模型。相片會重新壓縮、去掉位置等拍攝資訊後才傳給 AI 模型服務，可能用於改進模型；你的帳號、聯絡方式與座標不會傳給模型。</p></div></details>
+          <details class="faq-item" id="faq-talk"><summary>怎麼用說的記錄？</summary>
+            <div><p>在「記錄」按住右下角的麥克風，像跟人說話一樣講，例如「幫我送出這張相片，時間是今天早上，在永安橋，看到很多垃圾」，放開後 AI 會把標籤、時間、位置、地標和說明都填好。不想出聲就點一下麥克風改用打字。</p>
+              <p>相片或錄音已經帶入的時間和位置，和你說的差不多就沿用原本的；差很多時會兩個都列出來，由你選一個（按按鈕，或接著說「用相片的時間」）。還想改什麼就接著說，例如「時間改成四點」。</p>
+              <p>確認沒問題後按「送出紀錄」，或直接說「送出」；紀錄一定要你確認才會送出，不會自己送。</p></div></details>
+          <details class="faq-item"><summary>按住講話、朗讀是什麼？</summary>
+            <div><p>「記錄」、問問河和地圖的搜尋列都可以按住麥克風說話，說的話會即時變成文字。在問問河用說的問，回答也會念出來；每則回答旁的喇叭可以再聽一次。</p>
+              <p>語音辨識與朗讀由瀏覽器或手機提供（Chrome 會把聲音送到 Google、Safari 送到 Apple）；瀏覽器不支援語音辨識時，有開放的話改把錄音送到微軟的 Azure 語音辨識，再不行就用手機鍵盤上的麥克風。本站不保存這些錄音。用說的記錄每天有次數上限（匿名 40 次、登入 100 次）。</p></div></details>
+          <details class="faq-item" id="faq-species"><summary>辨識結果與百分比是什麼意思？</summary>
+            <div><p>聲音裡的物種見「按『聽』之後發生什麼事？」。模型認出的其他聲音（人聲、引擎、狗、雨、流水……）也會照模型的辨認列出來，但不算物種、不進統計。每一項旁邊的百分比是模型的信心度，可以自己判斷要不要採信；結果卡的「詳細」列出 BirdNET 與 Perch 各自認出什麼、分數多少。相片的物種由 BioCLIP 模型辨識，會以分布不確定度自動濾除非生物背景畫面，極高信心者標「很可能」，其餘供參考者標「可能」。</p>
+              <p>本站的分級與門檻是依據公開開放授權的臺灣生物實測（1,722 段跨鳥、蛙、蟲、哺乳類錄音、1,199 張含 200 張河岸非生物背景之相片、1,859 組河岸噪音混音與 2,013 段人聲偵測）校準：</p>
+              <ul>
+                <li>鳥類聲音：BirdNET 與 Perch 都 ≥ 30% 且附近有紀錄標「很可能」（雙模型共識實測精確率 85.8%，極端 -5 dB 噪音下仍守在 98.5% 以上）；單模型則需 BirdNET ≥ 50% 或 Perch ≥ 80% 才列「可能」，避開單側誤報。</li>
+                <li>蛙類與其他聲音：蛙類達 85% 以上（實測精確率 82.2%）或 70% 以上且附近有紀錄標「很可能」、50% 以上標「可能」；鳴蟲因模型辨識難度較高，僅在 75% 以上列「可能」；哺乳類聲音辨識率偏低，不輸出種名建議。</li>
+                <li>相片（BioCLIP 2）：在 19,483 個臺灣物種間比對，分數需 ≥ 30% 且分布不確定度（熵）≤ 4.5 bits 才顯示（將非生物河岸背景誤報率由 9.0% 降至 4.0%）；分數 ≥ 85% 且熵 ≤ 1.5 bits 標「很可能」（實測精確率 95.3%、負樣本誤報 1.5%），其餘標「可能」。</li>
+              </ul>
+              <p>錄音會跟紀錄一起公開，錄音時請避免錄到別人的對話。聆聽每天有次數上限（匿名約一小時、登入後更多）。</p>
+              <p>認錯了的話，在紀錄詳情的物種下面按「辨識不對？」告訴我們（不知道正確答案也可以），管理員確認後會修正。</p></div></details>
+          <details class="faq-item" id="faq-time"><summary>時光是什麼？</summary>
+            <div><p>時光是同一個地方的長期追蹤與回放。不用事先設定地點：座標 40 公尺內的紀錄（或用「對準舊相片拍」拍的）會自動接成一個地方，大家的相片和聲音依時間排成一條時間軸。按「回放」，從這裡的百年地圖開始，相片一張張接起來，聲音跟著換。</p><ul>
+              <li>追蹤這裡：把這個地方記在這台裝置，<a href="/time">時光</a>會標出有幾筆新的。登入後，自己記錄過的地方換裝置也在。</li>
+              <li>跟上次比：拖曳比較同一個地方的兩張相片，並列出這次和上次聽到什麼。一次錄音不是調查，沒聽到不代表不在；手機麥克風沒有校準，不比音量。</li>
+              <li>對準舊相片拍：相機畫面疊著上一張相片，對準了再拍，同一個角度的今昔就連起來了。</li>
+              <li>給未來的話：寫給以後來到這裡的人，選 1 個月到 3 年後打開；時間到之前誰都看不到內容（審查時管理員會看），時間到了就跟紀錄一起公開。</li>
+              <li>回來的理由：送出紀錄後會看到這是這裡的第幾次，並自動追蹤這個地方；「提醒我回來」把三個月後的提醒加進行事曆；時間軸下方標出這裡還缺哪些月份與時段。</li>
+              <li>做成影片：把這個地方接成一段 15 秒的直式影片，可以分享或存到手機；紀錄詳情也能把一則紀錄的相片與聲音做成影片，物種在聽到的那一秒浮現（Android App 裡暫時不能用，請用瀏覽器）。</li>
+            </ul><p>公開的時間軸不顯示是誰記錄的，只有你自己看得到哪幾格是你的。</p></div></details>
+          <details class="faq-item" id="faq-collect"><summary>圖鑑怎麼玩？</summary>
+            <div><p>按圖鑑頁首的「看看怎麼玩」，秧仔會在畫面上演一遍，最快。圖鑑是一本河的集章冊：你在河邊聽到、拍到的，會變成一個個章，只有你看得到。</p><ul>
+              <li>聽到新的物種，就多一包「還沒拆的包」，拆開才知道是誰；同一種在不同季節、時段再遇到，是新的變體章。</li>
+              <li>路線圖上的站是這條河的時光點，去過的會蓋上那天的日期。</li>
+              <li>「這個月可能聽到的」是這條河有人聽過、你還沒遇到的，只給線索、不寫名字，按「聽聽看」聽一小段叫聲。</li>
+              <li>河的聲音（流水、雨、風、雷、引擎、狗）、去過的地方也各有一個章；集滿一組小套、拿到紀念章，秧仔會跟你說。</li>
+            </ul><p>審查中的紀錄先算進你自己的圖鑑。沒登入時只算這台裝置送出的紀錄，登入後換裝置也在。</p></div></details>
+          <details class="faq-item" id="faq-pencil"><summary>鉛筆章是什麼？</summary>
+            <div><p>模型只說「可能」的物種，先蓋成虛線的鉛筆章，問你「是牠嗎？」。按「是牠」就蓋成實章；按「不是」，這一種會從你的圖鑑拿掉，也會請管理員再聽一次；不確定就先留著。紀念章與小套只算實章。</p></div></details>
+          <details class="faq-item" id="faq-relay"><summary>隊伍接力卡怎麼算？</summary>
+            <div><p>登入後可以組隊（最多 8 人），一起蓋這個月的接力卡：河的北段、中段、南段 × 清晨、白天、傍晚、夜晚共 12 格，加上聽到的物種最多 8 格，一共 20 格。</p><ul>
+              <li>只算加入隊伍之後送出、通過審查、有錄音、在這條河的紀錄；物種要模型判斷很可能以上。</li>
+              <li>同一段錄音只算最早送出的那一次；錄音時間比上傳早三天以上的不算。</li>
+              <li>排行只比隊伍，不比個人，也不比誰先到。請不要播放鳥叫聲來錄音，會打擾野生動物。</li>
+            </ul></div></details>
+          <details class="faq-item" id="faq-clues"><summary>為什麼有些謎題沒有地點？</summary>
+            <div><p>容易被打擾的物種（例如猛禽、貓頭鷹、保育類與比較少見的種類）只給月份與時段，不給河段與叫聲，也不放進「這個月可能聽到的」。</p></div></details>
+          <details class="faq-item" id="faq-rarity"><summary>常見、少見、稀有、珍稀怎麼來的？</summary>
+            <div><p>依 iNaturalist 上臺灣的研究級觀察數，在同一類（鳥、蛙、昆蟲…）裡排先後：最少見的一成是珍稀，接下來是稀有、少見，其他是常見；在這條河已經有很多人錄到的再降一級。收到之後才看得到，謎題上不標。</p></div></details>
+          <details class="faq-item"><summary>哪些內容會公開？</summary>
+            <div><p>聲音、相片、標籤、說明、地標與位置會公開。請勿拍到或填寫身分證、健保卡等個資。</p></div></details>
+          <details class="faq-item"><summary>觀察時要注意什麼？</summary>
+            <div><p>請在岸上記錄，不要進入河道或接觸水體；天候不佳時請停止觀察。上游烏雲密布、河水突然變混濁、水流變快、漂下來的樹枝和垃圾變多，都可能是上游正在下雨，請馬上往高處離開。出發前可以先在地圖上看附近的水位站有沒有達到警戒。</p>
+              <p>聆聽時保持安靜、靠近聲音，辨識會更準。</p></div></details>
+        </div>
+      </div><div>
+        <h3 class="faq-cat">問問河</h3>
+        <div class="group i-chevron">
+          <details class="faq-item"><summary>問問河是什麼？可以問什麼？</summary>
+            <div><p>聽見河唱的 AI 助理。可以問河川現況（水位、雨量、水質、示警）、某個地點附近有什麼、生態與自然聲音、資料的意思，以及遇到狀況可以找誰；也能看你附的相片，幫你整理紀錄草稿，送出前一定由你確認。它會即時查詢網站整合的資料，回答附上來源與時間；查得到哪些資料、哪些是即時的，列在<a href="/data">資料來源</a>。地圖卡片、這一帶摘要、河川名片與紀錄詳情都有「問問河」，會帶著那裡的情境開始對話；輸入框上方也能一鍵附上目前位置、地圖這一帶、最近看的河或你最近的紀錄。問到你身邊的狀況（例如「我旁邊的河怎麼臭臭的」）時，它會請瀏覽器取得你的位置，第一次會詢問權限，不允許也可以直接說地點。AI 可能出錯，重要的事請查證；有人落水或受困請立刻撥 119。</p></div></details>
+          <details class="faq-item" id="faq-chat"><summary>對話與相片會被怎麼使用？</summary>
+            <div><p>問問河由 AI 模型回答。對話內容、相片與你分享的位置會傳給 AI 模型服務，並可能用於改進模型，所以請勿輸入姓名、電話、身分證字號等個資，相片也避免拍到證件或車牌。本站不會把你的帳號或身分傳給模型。登入後的對話依帳號保存，可以在對話列表改名或刪除；匿名對話以這個瀏覽器區分，7 天沒有使用就刪除，登入後會收進帳號。</p></div></details>
+          <details class="faq-item"><summary>為什麼問問河有時候不能用？</summary>
+            <div><p>為了控制費用，每天有提問上限（匿名每天 20 則、登入後 100 則，一分鐘最多 6 則），整體也有預算；用完時問問河暫停，之後自動恢復。地圖、記錄等其他功能都不受影響。</p></div></details>
+        </div>
+        <h3 class="faq-cat">帳號</h3>
+        <div class="group i-chevron">
+          <details class="faq-item"><summary>註冊要填什麼？會驗證嗎？</summary>
+            <div><p>用戶名、密碼，加上手機或郵箱其中一項。目前不會寄送驗證碼。</p></div></details>
+          <details class="faq-item"><summary>登入可以用什麼？</summary>
+            <div><p>手機、郵箱或用戶名，任選一個加上密碼。</p></div></details>
+          <details class="faq-item"><summary>忘記密碼怎麼辦？</summary>
+            <div><p>請聯繫管理員核對身分後代為重設。記得目前密碼的話，登入後可在「我的」更改。</p></div></details>
+          <details class="faq-item"><summary>可以合併兩個帳號嗎？</summary>
+            <div><p>可以。在「我的」新增另一個帳號的郵箱，並輸入那個帳號的密碼，兩個帳號的紀錄會合併到一起，合併後無法復原。</p></div></details>
+          <details class="faq-item"><summary>本站會保留我的資料多久？</summary>
+            <div><p>帳號與紀錄資料將妥善保存，僅用於河川觀察與追蹤。</p></div></details>
+          <details class="faq-item"><summary>可以換顏色嗎？</summary>
+            <div><p>可以。按右上角的外觀鈕，選深淺色與主題色，也可以拖色條挑任何顏色。太亮的顏色會自動調深，字才讀得清楚；水位警戒、示警這些有意義的顏色不會變。選擇只存在這台裝置。</p></div></details>
+          <details class="faq-item" id="faq-feedback"><summary>想給我們建議或回報問題？</summary>
+            <div><p>哪裡卡住、哪裡看不懂、想要什麼功能，都可以寫給我們，匿名也可以；想要我們回覆再留聯絡方式。物種認錯了，請在那則紀錄的物種下面按「辨識不對？」。</p>
+              <p><button type="button" class="btn btn--secondary btn--small" data-feedback><span class="i i-chat-dots"></span>意見回饋</button></p></div></details>
+        </div>
+        <h3 class="faq-cat">河邊小知識</h3>
+        <div class="group i-chevron">
+          <details class="faq-item" id="faq-when"><summary>什麼時候去河邊聽最好？</summary>
+            <div><p>清晨六、七點鳥最活躍，很多鳥類調查也在清晨做；黃昏和下過雨之後，常聽得到青蛙大合唱。城市河邊難免有車聲，離橋和馬路遠一點、靠近水，聽到的會不一樣。</p>
+              <p>錄到車聲也沒關係，那也是紀錄：<a href="/stats">統計</a>裡的引擎聲比例與 NDSI，看的就是這條河有多吵；同一個地方的<a href="/time">時光</a>會列出每次的車聲佔多少。</p></div></details>
+          <details class="faq-item" id="faq-mosquito"><summary>河邊的草叢不清乾淨，蚊子會比較多嗎？</summary>
+            <div><p>疾管署說明，登革熱的病媒蚊會躲在戶外草叢、灌木叢和室內陰暗角落，但吸血後要找水產卵，孑孓在水裡長大。所以防蚊的根本是清掉家裡和住家附近的積水容器：巡（巡檢）、倒（倒掉積水）、清（清除不用的容器）、刷（刷洗去除蟲卵），例如廢輪胎、罐子、寶特瓶、盆栽墊盤（<a href="https://www.cdc.gov.tw/Category/ListContent/z3l-ni_hN8XQhdqusEuKQA" target="_blank" rel="noopener">疾管署新聞稿，2026/5/26</a>）。河岸的草叢也是鳥、蛙和昆蟲住的地方。</p></div></details>
+          <details class="faq-item" id="faq-sewage"><summary>家裡的污水會流到河裡嗎？</summary>
+            <div><p>接上公共污水下水道的，污水會送到水資源回收中心處理後才放流；還沒接上的，經過化糞池後多半從側溝流進排水和河川。內政部在 2025 年 3 月說明，台中市截至 2025 年 2 月底的公共污水下水道接管普及率超過 27%（<a href="https://annewsmedia.com/2025/03/17/regional-focus/6015/" target="_blank" rel="noopener">新聞報導</a>）。河水乾不乾淨，和每一戶有沒有接上污水下水道有關。</p></div></details>
+        </div>
+        <h3 class="faq-cat">地圖與條款</h3>
+        <div class="group i-chevron">
+          <details class="faq-item"><summary>地圖資料從哪裡來？</summary>
+            <div><p>預設是內政部國土測繪中心的電子地圖，另有正射影像、地形與灰階；看過的底圖區域離線也能看。地圖頂部的主題（聲音、生態觀察、即時水情、水質污染）一鍵打開一組圖層，再按一次關掉；右上的「圖層」依主題分組，可以一層一層開，例如：</p>
+              <ul>
+                <li>災害潛勢：淹水潛勢（經濟部水利署，可選 6、12、24 小時的降雨情境）。</li>
+                <li>水利設施：河川區域、堤防。</li>
+                <li>標示：中文標籤、行政界。</li>
+              </ul>
+              <p>來源是內政部國土測繪中心與經濟部水利署，依政府資料開放授權條款使用，地圖右下角標示提供機關。水位站與河川監視影像來自經濟部水利署。Google 地圖、衛星、地形、即時路況、街景、地點搜尋、門牌地址與海拔由 Google 提供，只在選用時載入，免費額度用完當天就暫停。</p>
+              <p>每一份資料的意義、提供機關與最近的更新時間，都列在<a href="/data">資料來源</a>。</p></div></details>
+          <details class="faq-item"><summary>地圖底部的那排按鈕是什麼？</summary>
+            <div><p>放大地圖後，底部會列出畫面這一帶有什麼：附近的河、水位、可以聽的聲音、近 30 天的鳥種、即時影像、民間紀錄、公民觀察、水質與紀錄等，數字隨地圖移動更新。點一下就打開對應的圖層並開啟最近的一筆；點河名會顯示整條河，再按「河川名片」看這條河的全貌。</p></div></details>
+          <details class="faq-item"><summary>地圖上怎麼查「這裡是哪裡」？</summary>
+            <div><p>在地圖上長按（電腦按右鍵）就會放下圖釘，卡片列出影響這裡的災害示警、中央氣象署的鄉鎮天氣預報與潮汐（離海岸 15 公里內）、行政區與地段、門牌地址、海拔、附近的河川與流域、最近的水位站、雨量站、河川水質測站、一公里內的放流口、淹水感測器、監視影像、附近物種與封溪護漁，以及民間紀錄、公民觀察、近 30 天鳥況、附近的自然聲音與相片，還能從這裡記錄、看街景、規劃路線、測距或分享。</p></div></details>
+          <details class="faq-item"><summary>示警是什麼？</summary>
+            <div><p>地圖上方紅、橘、黃色的「示警」是現在生效中的災害示警，來自國家災害防救科技中心的示警平台，彙整中央氣象署、經濟部水利署、農村發展及水土保持署等機關發布的水庫放流、豪雨、淹水、河川高水位、土石流、強風等訊息；紅色最嚴重。長按地圖查「這裡是哪裡」時，影響這個鄉鎮的示警會列在最前面。過期的示警不會出現。</p></div></details>
+          <details class="faq-item"><summary>即時水情有哪些？顏色是什麼意思？</summary>
+            <div><ul>
+              <li>雷達回波：中央氣象署每 10 分鐘的雷達整合回波，綠、黃、紅、紫表示雨愈來愈大；下方的時間列可以播放最近一小時。</li>
+              <li>雨量站：中央氣象署（含水利署、水保署的站）每 10 分鐘的雨量，依氣象署雨量分級上色：黃色大雨（24 小時 80 或 1 小時 40 毫米以上）、橘色豪雨（24 小時 200 或 3 小時 100 毫米以上）、紅色大豪雨（24 小時 350 毫米以上）；淺藍是有下雨，沒下雨的放大後才顯示。</li>
+              <li>監視影像：經濟部水利署的河川監視影像、水利物聯網的監視影像（只列出目前有畫面的鏡頭）、農業部的土石流觀測站影像，以及交通部公路局架在河川上的省道監視器，打開時每分鐘更新。</li>
+              <li>淹水感測：水利署與縣市政府合建的路面淹水感測器，有積水的任何比例尺都會顯示（黃色未滿 10 公分、橘色 10 公分以上、紅色 30 公分以上），沒積水的放大後才顯示。</li>
+              <li>雨水下水道：內政部國土管理署的雨水下水道水位，顏色是管內水深約佔管徑的比例（黃色五成以上、橘色八成以上、紅色滿管）。</li>
+              <li>水庫：標籤是目前的蓄水率（藍色八成以上、黃色五到八成、橘色三到五成、紅色未滿三成），點開看有效蓄水量、水位與進出流量。</li>
+              <li>地下水位：水利署地下水觀測井的即時水位。</li>
+            </ul><p>以上都是感測器的原始數值、未經人工檢核，僅供參考。</p></div></details>
+          <details class="faq-item"><summary>水質與污染的資料從哪裡來？</summary>
+            <div><p>都來自環境部環境資料開放平臺：</p><ul>
+              <li>河川水質：全臺約 300 個河川水質測站每月採樣的河川污染分類指標（RPI），藍色未（稍）受污染、黃色輕度、橘色中度、紅色嚴重污染；點開看近一年的變化與溶氧、生化需氧量、懸浮固體、氨氮。</li>
+              <li>放流口：事業與污水下水道系統依許可申報的放流口位置與排入的水體；橘色是這家事業近三年曾因違反水污染防治法被裁處，點開可看裁處日期、金額與違規事實。放大後才顯示。</li>
+              <li>河川揚塵：河川裸露地旁監測站每小時的懸浮微粒 PM10，分級同空氣品質指標。</li>
+              <li>污染場址：列管中的土壤及地下水污染場址（控制場址、整治場址等）。</li>
+              <li>水環境巡守隊：顯示整條河時，列出這個流域登錄的巡守隊與人數；「巡守路線」圖層畫出巡守隊的巡檢路線。</li>
+            </ul><p>放流口與裁處資料是公開的行政資訊，只代表申報與裁處紀錄，不代表紀錄地點的污染來源。</p></div></details>
+          <details class="faq-item"><summary>附近物種、封溪護漁、河岸景點與自行車道是什麼？</summary>
+            <div><ul>
+              <li>附近物種：臺灣生物多樣性資訊聯盟（TBIA，彙整林業及自然保育署、特有生物研究保育中心、中研院、民間觀察等）一公里內的物種出現紀錄，列出最常記錄的物種、保育類與魚類。公開紀錄的座標經過模糊化，只代表大約位置。</li>
+              <li>封溪護漁：農業部彙整的各縣市封溪護漁公告，期間內禁止釣魚、網捕等採捕方式，詳見各縣市公告。</li>
+              <li>河岸景點：交通部觀光署景點資料中，離河道 300 公尺內的景點。</li>
+              <li>自行車道：各縣市自行車道中沿著河川的路線（交通部 TDX 彙整），點開看長度與經過的河川。</li>
+            </ul></div></details>
+          <details class="faq-item"><summary>民間與公民科學的資料有哪些？</summary>
+            <div><p>除了政府資料，地圖也整合民間觀測與公民科學的成果：</p><ul>
+              <li>民間紀錄：台灣河溪守護網（台灣河溪網協會）上，民眾與河溪團體拍下的河川現況，以及護岸、底質、植被與水質的進階調查（CC BY-NC 4.0，卡片標示作者）。</li>
+              <li>公民觀察：iNaturalist（臺灣社群「愛自然」）經社群鑑定的動植物觀察；「這裡是哪裡」列出一公里內的物種。</li>
+              <li>賞鳥熱點：eBird 上離河川 500 公尺內的賞鳥熱點，以及三公里內近 30 天出現的鳥種。</li>
+              <li>聽見這裡：附近的鳥鳴、蛙鳴與蟲鳴錄音（iNaturalist、xeno-canto，以及本站公開的紀錄），附聲譜圖；只播放開放授權的錄音，其他的附上連結。</li>
+              <li>維基百科與維基共享資源：河川卡片的介紹，以及附近的開放授權相片。</li>
+            </ul><p>這些資料由各平台的志工與民眾貢獻，正確性依原平台的審核；每一份的提供者與授權列在<a href="/data">資料來源</a>。</p></div></details>
+          <details class="faq-item" id="faq-stats"><summary>統計怎麼算？</summary>
+            <div><p><a href="/stats">統計</a>只算通過審查的公開紀錄，誰都可以看，也能依河川、期間與標籤篩選，下載 CSV 自己分析。時間以記錄的時間為準。</p><ul>
+              <li>地點：以「河川＋村里」為單位，由紀錄的座標查國土測繪中心的村里，不需要填。</li>
+              <li>標籤：只算使用者採用的；一則可以有很多個，各標籤的筆數加起來會比總數多。</li>
+              <li>事件：同一件事的多則紀錄算一件——主要標籤同一種、48 小時內、離第一則 300 公尺內。</li>
+              <li>需要關注的比例：有任一個需要關注標籤的紀錄 ÷ 全部紀錄。</li>
+              <li>聽見：錄音數、聽到的物種、各種聲音出現在幾段錄音裡，以及 NDSI（聲景指數，從 −1 都是車聲機械之類的人為聲，到 1 都是鳥蟲蛙的生物聲；手機麥克風沒有校準，只比相對值）。</li>
+              <li>死魚與垃圾件數：來自 AI 的整理，經審查確認過的才算。</li>
+            </ul><p>紀錄是民眾的現場觀察，不代表污染判定。</p></div></details>
+          <details class="faq-item" id="faq-week"><summary>每週河川是誰寫的？</summary>
+            <div><p>每週一早上，AI 依本站的資料替上一週寫一頁<a href="/week">每週河川</a>：紀錄的變化、哪裡需要關注、這週的天氣與水情、聽到的生物。寫什麼、怎麼排由 AI 決定，但它只看得到統計與公開的開放資料，看不到任何人寫的紀錄內容；發布前伺服器會核對文中每一個數字都來自資料，對不上就退回重寫。AI 也可能寫得不夠好，管理員可以下架或重寫。</p></div></details>
+          <details class="faq-item"><summary>紀錄詳情裡的「當時的環境」是什麼？</summary>
+            <div><p>紀錄送出後，本站自動記下那時候、那個位置附近的環境：最近的水位站與是否達到警戒、最近的雨量站、最近的河川水質測站、影響這個鄉鎮的災害示警，以及兩公里內的放流口數量。都是政府公開資料的當下數值，不需要記錄的人填寫，也不代表污染來源。</p></div></details>
+          <details class="faq-item"><summary>水位站的顏色是什麼意思？</summary>
+            <div><p>藍色是未達警戒，黃、橘、紅分別是達到三級、二級、一級警戒水位（一級最嚴重），灰色是暫時沒有即時資料。點開水位站可看近 24 小時的水位曲線與警戒線（本站每 10 分鐘記錄一次，伺服器更新後重新累積）。水位是測站量到的原始值、未經人工檢核，也不是紀錄地點的水深，僅供參考。</p></div></details>
+          <details class="faq-item"><summary>河川故事是什麼？</summary>
+            <div><p>用一條河的過去、轉變、現在與未來，把百年地圖、在地守護者的故事和此刻的資料串在一起。往下捲，上方的地圖會換到那個年代（1904 年臺灣堡圖、1944 年美軍航照…），點地圖可以到地圖畫面自己探索；「現在」那一章是即時資料，每次打開都不一樣。按「聽著讀」會播放這條河附近錄下的聲音。每一段都附出處，相片與錄音依各自的授權使用；問問河也查得到故事的內容。第一篇是筏子溪，入口在分頁列的「故事」、首頁與河川名片。</p></div></details>
+          <details class="faq-item"><summary>地圖的時光機與對比怎麼用？</summary>
+            <div><p>按地圖右上的「時光機」，用下方的滑桿從 1904 年的臺灣堡圖一路看到今年的正射影像，看河道與河岸百年來的變化。年份軸只列出畫面中心這裡有的圖：中研院臺灣百年歷史地圖（日治堡圖與地形圖、1944 美軍航照、1966 Corona 衛星影像、經建版地形圖等，CC BY-NC 授權）、國土測繪中心的像片基本圖（1976 年起）與歷年正射影像，以及災害事件的航照（例如 2025 年馬太鞍溪堰塞湖）。各年只涵蓋部分地區，移到別處會重新列出。「工具」裡的「對比」把地圖左右分成兩種圖，拖動中線比較，例如 1904 年與今天，或 Google 衛星與正射影像。</p></div></details>
+          <details class="faq-item"><summary>使用條款</summary>
+            <div><p>紀錄通過審查後公開，內容如「哪些內容會公開？」所述。本站含有 Google 地圖功能（Google 地圖與圖層、地點搜尋、街景、路線、門牌地址與海拔），使用這些功能須遵守 <a href="https://maps.google.com/help/terms_maps/" target="_blank" rel="noopener">Google 地圖／Google 地球附加服務條款</a>與 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隱私權政策</a>。</p></div></details>
+        </div>
+      </div></div>
+    </section>
+  </div>
+
+  <div id="mascotView" hidden>
+    <h1 class="screen-title screen-head" id="mascotTitle">秧仔互動指南</h1>
+    <section class="yzg" aria-labelledby="mascotTitle">
+      <p class="yzg-intro">秧仔是一隻白腹秧雞，住在聽見河唱的每個畫面：會跑來跑去找地方站，網站的提醒也由牠告訴你。</p>
+      <h2 class="faq-cat">手機和電腦都可以</h2>
+      <dl class="group yzg-list">
+        <div><dt>戳一下</dt><dd>每次反應都不一樣：跳、轉圈、偷笑、講秧雞小知識、叫「苦哇」。一直戳牠會不耐煩，警告之後還戳就飛走，過一會兒再飛回來。</dd></div>
+        <div><dt>摸摸</dt><dd>按住牠不放。摸久了會想睡；戳到牠生氣時，摸一摸就消氣。</dd></div>
+        <div><dt>抓起來</dt><dd>手機要先按住牠（開始摸）再拖，直接拖是捲動畫面；電腦按住就能拖。</dd></div>
+        <div><dt>丟出去</dt><dd>拖著甩一下放開。會在畫面四邊反彈、在底部像彈簧床彈幾下，用力丟會翻滾、頭暈；輕輕放下，牠就站在那裡。</dd></div>
+        <div><dt>空中接住</dt><dd>牠在掉、在彈的時候點牠。</dd></div>
+        <div><dt>抓著搖</dt><dd>來回用力甩，牠會暈。</dd></div>
+        <div><dt>敲牠站的地方</dt><dd>點牠腳下的按鈕或卡片，牠會被震得跳起來。</dd></div>
+        <div><dt>叫聲</dt><dd>碰過牠之後的一小段時間才會叫，平常很安靜；聆聽時一律不出聲。</dd></div>
+      </dl>
+      <h2 class="faq-cat">只有手機</h2>
+      <dl class="group yzg-list">
+        <div><dt>搖手機</dt><dd>用力搖幾下，牠會站不穩（Android）。</dd></div>
+      </dl>
+      <h2 class="faq-cat">只有電腦</h2>
+      <dl class="group yzg-list">
+        <div><dt>游標</dt><dd>頭會跟著游標轉；移到牠身上會歪頭、害羞。</dd></div>
+        <div><dt>搔癢</dt><dd>游標在牠身上左右來回磨。</dd></div>
+        <div><dt>啄游標</dt><dd>游標停在牠身上不動，牠會抬頭啄。</dd></div>
+      </dl>
+      <h2 class="faq-cat">牠自己會做的事</h2>
+      <dl class="group yzg-list">
+        <div><dt>跟著你</dt><dd>換頁時跟著跳過去；往下捲時飛起來跟著，停下來找不擋字的地方站。</dd></div>
+        <div><dt>大小</dt><dd>站在大卡片上大一點，站在按鈕上小一點。</dd></div>
+        <div><dt>小動作</dt><dd>在按鈕上保持平衡、在卡片上走來走去或坐在邊上晃腳、唸出標題、追蝴蝶。</dd></div>
+        <div><dt>時間</dt><dd>黃昏和清晨愛叫「苦哇」，整點會報時；太久沒人理會睡著，點一下就醒。</dd></div>
+      </dl>
+      <h2 class="faq-cat">在各個地方</h2>
+      <dl class="group yzg-list">
+        <div><dt>記錄</dt><dd>提醒你在岸上記錄；錄到很多車聲時，告訴你什麼時候來鳥比較多；送出時轉圈歡呼，送出幾則之後問你用起來順不順。</dd></div>
+        <div><dt>聆聽</dt><dd>戴耳機陪你聽，聽到物種會喊出名字，常見的還會說一句小知識；圖鑑裡還沒有的，會說是第一次遇到。</dd></div>
+        <div><dt>圖鑑</dt><dd>站在河的路線圖上，告訴你還有幾包沒拆、這個月這條河還有幾種沒聽過；拆包揭曉時，牠會跳到卡片上跟你一起看是誰。</dd></div>
+        <div><dt>故事</dt><dd>站在卡片上看書；讀完文章回來，會問你好不好看。</dd></div>
+        <div><dt>問問河</dt><dd>歡迎區是牠的舞台；回答時依查的東西拿望遠鏡、地圖、相機；打字打到「秧仔」，牠會應你。</dd></div>
+        <div><dt>地圖</dt><dd>戴探險帽、背背包四處看。</dd></div>
+        <div><dt>網路</dt><dd>斷線、恢復連線、待傳的紀錄送出了，都由牠告訴你。</dd></div>
+      </dl>
+      <h2 class="faq-cat">關掉或看不到</h2>
+      <dl class="group yzg-list">
+        <div><dt>關掉</dt><dd>右上角外觀選單的「秧仔」。關掉時牠揮手飛走，原本由牠說的提醒改顯示在畫面上；再打開就飛回來。</dd></div>
+        <div><dt>減少動態</dt><dd>手機或電腦設定了減少動態時，牠不跳、不做小動作。</dd></div>
+        <div><dt>看不到牠</dt><dd>秧仔需要瀏覽器支援 WebGL2；不支援的裝置只看得到平面的秧仔。</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <div id="riverView" hidden><div class="river-page" id="riverPage"></div></div>
+
+  <div id="storyView" hidden><article class="story" id="storyPage"></article></div>
+
+  <div id="dataView" hidden>
+    <h1 class="screen-title screen-head">資料來源</h1>
+    <p class="src-intro">政府資料依<a href="https://data.gov.tw/license" target="_blank" rel="noopener">政府資料開放授權條款</a>使用，編號連到政府資料開放平臺的資料集。</p>
+    <div id="srcHead"></div>
+    <div id="srcList"></div>
+  </div>
+
+  <div id="statsView" hidden></div>
+
+  <div id="reportView" hidden>
+    <h1 class="screen-title screen-head" id="gateTitle">記錄</h1>
+    <section class="after-sent" id="afterSent" aria-live="polite" hidden></section>
+    <section class="after-sent collect-gain" id="collectGain" aria-live="polite" hidden></section>
+    <section class="pending" id="pendingReports" aria-labelledby="pendingTitle" hidden>
+      <div class="block-head"><h2 id="pendingTitle">待傳紀錄</h2></div>
+      <p class="form-msg banner" id="pendingMsg" role="status" aria-live="polite"></p>
+      <div class="pending-list" id="pendingList"></div>
+    </section>
+    <details class="sent i-chevron" id="sentReports" hidden>
+      <summary>已送出 <b id="sentCount"></b></summary>
+      <p class="form-msg" id="sentMsg" role="status" aria-live="polite"></p>
+      <div class="sent-list" id="sentList"></div>
+    </details>
+
+    <p class="notice notice--warning" id="draftWarn" role="status" hidden></p>
+    <div class="notice notice--warning" id="draftOffer" hidden>
+      <p id="draftOfferText"></p>
+      <div class="actions">
+        <button class="btn btn--primary btn--small" id="draftResume" type="button">接續</button>
+        <button class="btn--link" id="draftDrop" type="button">捨棄</button>
+      </div>
+    </div>
+    <p class="form-msg banner" id="gateMsg" role="status" aria-live="polite"></p>
+    <section class="ls-card" id="soundCard" aria-label="聲音" hidden></section>
+    <div class="sound-add" id="soundAdd" hidden>
+      <button class="pick-add" type="button" data-listen><span class="pick-ic"><span class="i i-listen"></span></span><span>聽</span></button>
+      <button class="pick-add" type="button" data-pick="audio"><span class="pick-ic"><span class="i i-upload"></span></span><span>錄音檔</span></button>
+    </div>
+    <p class="hint photos-count" id="g-count" aria-live="polite"></p>
+    <div class="pick-wall is-empty" id="g-wall"></div>
+
+    <section class="report-form" id="reportFormSec" aria-labelledby="formTitle" hidden>
+      <h2 class="sr-only" id="formTitle">填寫紀錄</h2>
+      <form id="repForm" novalidate>
+        <div class="form-group">
+          <h3 class="form-group-title" id="tagTitle">標籤 <span class="opt">選填</span></h3>
+          <div class="field tags-pick" id="r-tags" role="group" aria-labelledby="tagTitle"></div>
+          <div class="field" id="otherField" hidden><label for="r-other">是什麼 <span class="opt">選填</span></label>
+            <input id="r-other" placeholder="例如：廢輪胎、施工" autocomplete="off" maxlength="20"></div>
+        </div>
+
+        <div class="form-group">
+          <h3 class="form-group-title">在哪裡</h3>
+          <div class="field"><label for="r-coord">位置<span class="required" aria-hidden="true">*</span></label>
+            <input id="r-coord" placeholder="緯度, 經度" inputmode="decimal" autocomplete="off">
+            <div class="coord-actions">
+              <button class="btn btn--secondary" id="useHere" type="button"><span class="i i-locate"></span>目前位置</button>
+              <button class="btn btn--secondary" id="pickOnMap" type="button"><span class="i i-map"></span>在地圖上選</button>
+            </div>
+            <p class="hint" id="coordHint" aria-live="polite"></p>
+            <div class="near" id="nearBox" hidden></div></div>
+          <div class="field"><label for="r-river">河川</label>
+            <input id="r-river" placeholder="依位置自動帶入" autocomplete="off" list="riverList">
+            <datalist id="riverList"></datalist>
+            <p class="hint" id="riverHint" aria-live="polite"></p></div>
+          <div class="field"><label for="r-loc">地標 <span class="opt">選填</span></label>
+            <input id="r-loc" placeholder="例如：永安橋下游" autocomplete="off" maxlength="120"></div>
+          <details class="hydro i-chevron" id="hydroCard" hidden>
+            <summary>附近水情<span class="hydro-peek" id="hydroPeek"></span></summary>
+            <div class="hydro-body" id="hydroBox">讀取中…</div>
+          </details>
+        </div>
+
+        <div class="form-group">
+          <h3 class="form-group-title"><label for="r-desc">說點什麼</label> <span class="opt">選填</span></h3>
+          <div class="field"><textarea id="r-desc" rows="3" maxlength="2000" placeholder="想讓大家知道的事"></textarea></div>
+        </div>
+
+        <div class="form-group">
+          <h3 class="form-group-title">補充 <span class="opt">選填</span></h3>
+          <div class="field"><label for="r-taken">時間</label>
+            <input id="r-taken" type="datetime-local" step="60"></div>
+          <div class="field"><label for="r-capsule">給未來的話</label>
+            <textarea id="r-capsule" rows="2" maxlength="500" placeholder="寫給以後來到這裡的人"></textarea>
+            <div class="cap-when" id="capWhen" role="radiogroup" aria-label="什麼時候打開" hidden>
+              <label><input type="radio" name="cap-when" value="30">1 個月後</label>
+              <label><input type="radio" name="cap-when" value="182">半年後</label>
+              <label><input type="radio" name="cap-when" value="365" checked>1 年後</label>
+              <label><input type="radio" name="cap-when" value="1095">3 年後</label>
+            </div></div>
+        </div>
+
+        <p class="who" id="reportWho"></p>
+        <div class="submit-bar">
+          <p class="form-msg" id="repMsg" role="status" aria-live="polite"></p>
+          <p class="hint" id="submitHint" aria-live="polite"></p>
+          <button class="btn btn--primary btn--block" id="repSubmit" type="submit">送出紀錄</button>
+          <p class="hint submit-note">送出後由 AI 整理、審查通過才公開・<a href="/#faq-report-ai">說明</a></p>
+        </div>
+        <div class="clear-row"><button class="btn--link btn--danger" id="repClear" type="button">清空這則紀錄</button></div>
+      </form>
+    </section>
+    <button class="talk-fab" id="talkGo" type="button" aria-label="說給河聽：按住講話，點一下打字" aria-pressed="false"><span class="i i-mic"></span></button>
+    <dialog class="talk" id="talkSheet" aria-labelledby="talkTitle">
+      <div class="talk-in" tabindex="-1" autofocus>
+        <div class="talk-head"><span class="i i-spark"></span><b id="talkTitle">說給河聽</b><button class="talk-x i-x" type="button" data-t="close" aria-label="關閉"></button></div>
+        <p class="talk-said" id="talkSaid"></p>
+        <p class="talk-reply" id="talkReply" role="status" aria-live="polite"></p>
+        <div class="talk-sum" id="talkSum"></div>
+        <form class="talk-type" id="talkType" hidden><textarea id="talkText" rows="2" maxlength="1500" placeholder="例如：時間是今天早上，在永安橋，看到很多垃圾" enterkeyhint="send" aria-label="說給河聽"></textarea><button class="talk-type-go" type="submit" aria-label="送出"><span class="i i-send"></span></button></form>
+        <div class="talk-bar">
+          <button class="talk-kb" type="button" data-t="type" aria-label="打字" aria-pressed="false"><span class="i i-keyboard"></span></button>
+          <button class="talk-mic" id="talkMic" type="button" aria-label="按住講話" aria-pressed="false"><span class="i i-mic"></span></button>
+          <button class="btn btn--primary talk-send" id="talkSend" type="button" data-t="send">送出紀錄</button>
+        </div>
+        <p class="hint talk-why" id="talkWhy"></p>
+      </div>
+    </dialog>
+  </div>
+
+  <div class="chatview" id="chatView" hidden></div>
+
+  <div class="mapview" id="mapView" hidden>
+    <h1 class="sr-only">地圖</h1>
+    <div id="liveMap" role="region" aria-label="地圖"></div>
+    <div class="map-filter" id="mapFilter">
+      <button type="button" class="map-rep" id="mapRep" aria-haspopup="menu" aria-expanded="false" aria-pressed="true"><b>紀錄</b><small>0</small><span class="i i-chevron"></span></button>
+      <button type="button" class="map-alert" id="mapAlert" hidden></button>
+      <div class="map-themes" id="mapThemes" role="group" aria-label="主題"></div>
+    </div>
+    <div class="map-rep-menu" id="mapRepMenu" role="menu" aria-label="紀錄" hidden>
+      <button type="button" role="menuitemradio" aria-checked="true" data-group="">全部<span></span></button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-group="sound">聲音<span></span></button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-group="life">生命<span></span></button>
+      <button type="button" role="menuitemradio" aria-checked="false" data-group="issue">需要關注<span></span></button>
+    </div>
+    <div class="map-tour" id="mapTour" role="region" aria-label="導覽" hidden></div>
+    <div class="map-area" id="mapArea" role="region" aria-label="這一帶" hidden></div>
+    <p class="map-msg" id="mapMsg" role="status" hidden></p>
+  </div>
+
+  <input id="pickCamera" class="sr-only" type="file" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+  <input id="pickLibrary" class="sr-only" type="file" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+  <input id="pickAudio" class="sr-only" type="file" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg,.opus,.flac,.amr,.3gp" tabindex="-1" aria-hidden="true">
+</main>
+
+<nav class="tabbar" id="siteNav" aria-label="主要導覽">
+  <a class="tab" href="/collect"><span class="tab-ic"><span class="i i-collect"></span></span>圖鑑</a>
+  <a class="tab" href="/map"><span class="tab-ic"><span class="i i-map"></span></span>地圖</a>
+  <a class="tab tab--primary" href="/" aria-current="page"><span class="tab-ic"><span class="i i-home"></span></span>首頁</a>
+  <a class="tab" href="/story"><span class="tab-ic"><span class="i i-book"></span></span>故事</a>
+  <a class="tab" href="/chat"><span class="tab-ic"><span class="i i-spark"></span></span>問問河</a>
+</nav>
+</body>
+</html>

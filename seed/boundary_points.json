@@ -1,0 +1,16 @@
+[
+    {
+        "檔案描述": "水利空間資訊服務平台提供之中央管河川界點",
+        "檔案格式": "KML",
+        "資源網址": "https:\/\/gic.wra.gov.tw\/gis\/gic\/API\/Google\/DownLoad.aspx?fname=boundarypoint&filetype=KML",
+        "來源系統名稱": "水利空間資訊服務平台",
+        "建置日期": "20241218"
+    },
+    {
+        "檔案描述": "水利空間資訊服務平台提供之中央管河川界點",
+        "檔案格式": "SHP",
+        "資源網址": "https:\/\/gic.wra.gov.tw\/gis\/gic\/API\/Google\/DownLoad.aspx?fname=boundarypoint&filetype=SHP",
+        "來源系統名稱": "水利空間資訊服務平台",
+        "建置日期": "20241218"
+    }
+]

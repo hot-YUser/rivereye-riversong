@@ -1,0 +1,12 @@
+{
+  "_": "Model files for rivereye-bio. bio/deploy.sh downloads the url ones and checks every sha256; local ones can be copied into bio/models/. RiverEye mounts this folder read-only too and serves BirdNET, its labels, the Taiwan list and the web ones (web: true, the onnxruntime-web runtime) to browsers for on-device listening.",
+  "files": [
+    { "name": "BirdNET_v2.4_int8_arm_dfttrunc.onnx", "url": "https://huggingface.co/tphakala/BirdNET-v2.4/resolve/main/BirdNET_v2.4_int8_arm_dfttrunc.onnx", "sha256": "7550498ba996064feca12005ff4133eb1d35741c4061376e7a987d8227518893", "license": "CC BY-NC-SA 4.0 (BirdNET, Cornell Lab of Ornithology and Chemnitz University of Technology)" },
+    { "name": "birdnet_labels.txt", "url": "https://huggingface.co/tphakala/BirdNET-v2.4/resolve/main/labels.txt", "sha256": "487937b6ad132b8506215523209a87b86adc9dce8e5ed3048ce9268189dddd3d" },
+    { "name": "perch_v2_int8_arm.onnx", "url": "https://huggingface.co/tphakala/Perch-v2-Models/resolve/main/full/perch_v2_int8_arm.onnx", "sha256": "ff32ca8c57954a86e6023a915d018dc7573cfc5567dd7314899d1c947cc6d5c5", "license": "Apache-2.0 (Perch v2, Google Research)" },
+    { "name": "perch_v2_labels.txt", "url": "https://huggingface.co/tphakala/Perch-v2-Models/resolve/main/full/perch_v2_labels.txt", "sha256": "e4d5c0397d8fb08bf90c6b13a34810af53504faad927e472fcc567793c9de057" },
+    { "name": "ort-wasm-simd-threaded.wasm", "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort-wasm-simd-threaded.wasm", "sha256": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4", "license": "MIT (ONNX Runtime Web 1.22.0, Microsoft)", "web": true },
+    { "name": "ort-wasm-simd-threaded.mjs", "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort-wasm-simd-threaded.mjs", "sha256": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8", "license": "MIT (ONNX Runtime Web 1.22.0, Microsoft)", "web": true },
+    { "name": "tw_species.tsv", "local": true, "sha256": "16e34b6011238a866b86f3a983c8cb06c1c9753b5bf1ec916c9f77db69e18ef4", "license": "iNaturalist Taiwan research-grade species list (taxon names)" }
+  ]
+}
